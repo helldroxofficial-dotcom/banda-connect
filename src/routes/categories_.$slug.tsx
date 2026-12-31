@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CategoryBrowserView } from "@/components/views/categories-view";
 
-export const Route = createFileRoute("/categories/$slug")({
+export const Route = createFileRoute("/categories_/$slug")({
   head: () => ({
     meta: [
       { title: "Browse Category | BandaGo" },

@@ -201,7 +201,7 @@ export function CartSheet() {
       const orderPayload = {
         user_id: user.id,
         section: selectedSection,
-        items: mappedItems as unknown as Json,
+        items: mappedItems as unknown as NonNullable<Json>,
         runner_details: runnerSteps.length > 0 ? (runnerSteps as unknown as Json) : null,
         item_total: totals.itemTotal,
         packaging_fee: totals.packaging,

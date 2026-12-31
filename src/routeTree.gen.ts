@@ -10,20 +10,50 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as R99StoreRouteImport } from './routes/99-store'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as DeliveryRouteImport } from './routes/delivery'
+import { Route as DemandRouteImport } from './routes/demand'
 import { Route as FoodRouteImport } from './routes/food'
+import { Route as GroceryRouteImport } from './routes/grocery'
+import { Route as HealthRouteImport } from './routes/health'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as MarketRouteImport } from './routes/market'
+import { Route as MiniAtmRouteImport } from './routes/mini-atm'
+import { Route as MorningGoodsRouteImport } from './routes/morning-goods'
+import { Route as MorningMilkRouteImport } from './routes/morning-milk'
 import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as PorterRouteImport } from './routes/porter'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RestaurantsRouteImport } from './routes/restaurants'
+import { Route as RoomsRouteImport } from './routes/rooms'
+import { Route as RunnerRouteImport } from './routes/runner'
 import { Route as SellRouteImport } from './routes/sell'
 import { Route as ServicesRouteImport } from './routes/services'
+import { Route as ShopsRouteImport } from './routes/shops'
+import { Route as SkillsRouteImport } from './routes/skills'
+import { Route as SubscriptionsRouteImport } from './routes/subscriptions'
+import { Route as TrackRouteImport } from './routes/track'
+import { Route as TutorsRouteImport } from './routes/tutors'
+import { Route as WorkersRouteImport } from './routes/workers'
+import { Route as CategoriesSlugRouteImport } from './routes/categories_.$slug'
+import { Route as RestaurantsRestaurantIdRouteImport } from './routes/restaurants_.$restaurantId'
+import { Route as RoomsRoomIdRouteImport } from './routes/rooms_.$roomId'
+import { Route as ShopsShopIdRouteImport } from './routes/shops_.$shopId'
+import { Route as StallsStallIdRouteImport } from './routes/stalls.$stallId'
+import { Route as TrackOrderIdRouteImport } from './routes/track_.$orderId'
+import { Route as TutorsTutorIdRouteImport } from './routes/tutors_.$tutorId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const R99StoreRoute = R99StoreRouteImport.update({
+  id: '/99-store',
+  path: '/99-store',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminRoute = AdminRouteImport.update({
@@ -36,14 +66,34 @@ const AuthRoute = AuthRouteImport.update({
   path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategoriesRoute = CategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DeliveryRoute = DeliveryRouteImport.update({
   id: '/delivery',
   path: '/delivery',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DemandRoute = DemandRouteImport.update({
+  id: '/demand',
+  path: '/demand',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FoodRoute = FoodRouteImport.update({
   id: '/food',
   path: '/food',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GroceryRoute = GroceryRouteImport.update({
+  id: '/grocery',
+  path: '/grocery',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthRoute = HealthRouteImport.update({
+  id: '/health',
+  path: '/health',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HelpRoute = HelpRouteImport.update({
@@ -56,14 +106,49 @@ const MarketRoute = MarketRouteImport.update({
   path: '/market',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MiniAtmRoute = MiniAtmRouteImport.update({
+  id: '/mini-atm',
+  path: '/mini-atm',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MorningGoodsRoute = MorningGoodsRouteImport.update({
+  id: '/morning-goods',
+  path: '/morning-goods',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MorningMilkRoute = MorningMilkRouteImport.update({
+  id: '/morning-milk',
+  path: '/morning-milk',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const OrdersRoute = OrdersRouteImport.update({
   id: '/orders',
   path: '/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PorterRoute = PorterRouteImport.update({
+  id: '/porter',
+  path: '/porter',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantsRoute = RestaurantsRouteImport.update({
+  id: '/restaurants',
+  path: '/restaurants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomsRoute = RoomsRouteImport.update({
+  id: '/rooms',
+  path: '/rooms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RunnerRoute = RunnerRouteImport.update({
+  id: '/runner',
+  path: '/runner',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SellRoute = SellRouteImport.update({
@@ -76,101 +161,341 @@ const ServicesRoute = ServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ShopsRoute = ShopsRouteImport.update({
+  id: '/shops',
+  path: '/shops',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SkillsRoute = SkillsRouteImport.update({
+  id: '/skills',
+  path: '/skills',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubscriptionsRoute = SubscriptionsRouteImport.update({
+  id: '/subscriptions',
+  path: '/subscriptions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackRoute = TrackRouteImport.update({
+  id: '/track',
+  path: '/track',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorsRoute = TutorsRouteImport.update({
+  id: '/tutors',
+  path: '/tutors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkersRoute = WorkersRouteImport.update({
+  id: '/workers',
+  path: '/workers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategoriesSlugRoute = CategoriesSlugRouteImport.update({
+  id: '/categories_/$slug',
+  path: '/categories/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RestaurantsRestaurantIdRoute = RestaurantsRestaurantIdRouteImport.update({
+  id: '/restaurants_/$restaurantId',
+  path: '/restaurants/$restaurantId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RoomsRoomIdRoute = RoomsRoomIdRouteImport.update({
+  id: '/rooms_/$roomId',
+  path: '/rooms/$roomId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ShopsShopIdRoute = ShopsShopIdRouteImport.update({
+  id: '/shops_/$shopId',
+  path: '/shops/$shopId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StallsStallIdRoute = StallsStallIdRouteImport.update({
+  id: '/stalls/$stallId',
+  path: '/stalls/$stallId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrackOrderIdRoute = TrackOrderIdRouteImport.update({
+  id: '/track_/$orderId',
+  path: '/track/$orderId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorsTutorIdRoute = TutorsTutorIdRouteImport.update({
+  id: '/tutors_/$tutorId',
+  path: '/tutors/$tutorId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/99-store': typeof R99StoreRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/categories': typeof CategoriesRoute
   '/delivery': typeof DeliveryRoute
+  '/demand': typeof DemandRoute
   '/food': typeof FoodRoute
+  '/grocery': typeof GroceryRoute
+  '/health': typeof HealthRoute
   '/help': typeof HelpRoute
   '/market': typeof MarketRoute
+  '/mini-atm': typeof MiniAtmRoute
+  '/morning-goods': typeof MorningGoodsRoute
+  '/morning-milk': typeof MorningMilkRoute
   '/orders': typeof OrdersRoute
+  '/porter': typeof PorterRoute
   '/profile': typeof ProfileRoute
+  '/restaurants': typeof RestaurantsRoute
+  '/rooms': typeof RoomsRoute
+  '/runner': typeof RunnerRoute
   '/sell': typeof SellRoute
   '/services': typeof ServicesRoute
+  '/shops': typeof ShopsRoute
+  '/skills': typeof SkillsRoute
+  '/subscriptions': typeof SubscriptionsRoute
+  '/track': typeof TrackRoute
+  '/tutors': typeof TutorsRoute
+  '/workers': typeof WorkersRoute
+  '/categories/$slug': typeof CategoriesSlugRoute
+  '/restaurants/$restaurantId': typeof RestaurantsRestaurantIdRoute
+  '/rooms/$roomId': typeof RoomsRoomIdRoute
+  '/shops/$shopId': typeof ShopsShopIdRoute
+  '/stalls/$stallId': typeof StallsStallIdRoute
+  '/track/$orderId': typeof TrackOrderIdRoute
+  '/tutors/$tutorId': typeof TutorsTutorIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/99-store': typeof R99StoreRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/categories': typeof CategoriesRoute
   '/delivery': typeof DeliveryRoute
+  '/demand': typeof DemandRoute
   '/food': typeof FoodRoute
+  '/grocery': typeof GroceryRoute
+  '/health': typeof HealthRoute
   '/help': typeof HelpRoute
   '/market': typeof MarketRoute
+  '/mini-atm': typeof MiniAtmRoute
+  '/morning-goods': typeof MorningGoodsRoute
+  '/morning-milk': typeof MorningMilkRoute
   '/orders': typeof OrdersRoute
+  '/porter': typeof PorterRoute
   '/profile': typeof ProfileRoute
+  '/restaurants': typeof RestaurantsRoute
+  '/rooms': typeof RoomsRoute
+  '/runner': typeof RunnerRoute
   '/sell': typeof SellRoute
   '/services': typeof ServicesRoute
+  '/shops': typeof ShopsRoute
+  '/skills': typeof SkillsRoute
+  '/subscriptions': typeof SubscriptionsRoute
+  '/track': typeof TrackRoute
+  '/tutors': typeof TutorsRoute
+  '/workers': typeof WorkersRoute
+  '/categories/$slug': typeof CategoriesSlugRoute
+  '/restaurants/$restaurantId': typeof RestaurantsRestaurantIdRoute
+  '/rooms/$roomId': typeof RoomsRoomIdRoute
+  '/shops/$shopId': typeof ShopsShopIdRoute
+  '/stalls/$stallId': typeof StallsStallIdRoute
+  '/track/$orderId': typeof TrackOrderIdRoute
+  '/tutors/$tutorId': typeof TutorsTutorIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/99-store': typeof R99StoreRoute
   '/admin': typeof AdminRoute
   '/auth': typeof AuthRoute
+  '/categories': typeof CategoriesRoute
   '/delivery': typeof DeliveryRoute
+  '/demand': typeof DemandRoute
   '/food': typeof FoodRoute
+  '/grocery': typeof GroceryRoute
+  '/health': typeof HealthRoute
   '/help': typeof HelpRoute
   '/market': typeof MarketRoute
+  '/mini-atm': typeof MiniAtmRoute
+  '/morning-goods': typeof MorningGoodsRoute
+  '/morning-milk': typeof MorningMilkRoute
   '/orders': typeof OrdersRoute
+  '/porter': typeof PorterRoute
   '/profile': typeof ProfileRoute
+  '/restaurants': typeof RestaurantsRoute
+  '/rooms': typeof RoomsRoute
+  '/runner': typeof RunnerRoute
   '/sell': typeof SellRoute
   '/services': typeof ServicesRoute
+  '/shops': typeof ShopsRoute
+  '/skills': typeof SkillsRoute
+  '/subscriptions': typeof SubscriptionsRoute
+  '/track': typeof TrackRoute
+  '/tutors': typeof TutorsRoute
+  '/workers': typeof WorkersRoute
+  '/categories_/$slug': typeof CategoriesSlugRoute
+  '/restaurants_/$restaurantId': typeof RestaurantsRestaurantIdRoute
+  '/rooms_/$roomId': typeof RoomsRoomIdRoute
+  '/shops_/$shopId': typeof ShopsShopIdRoute
+  '/stalls/$stallId': typeof StallsStallIdRoute
+  '/track_/$orderId': typeof TrackOrderIdRoute
+  '/tutors_/$tutorId': typeof TutorsTutorIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/99-store'
     | '/admin'
     | '/auth'
+    | '/categories'
     | '/delivery'
+    | '/demand'
     | '/food'
+    | '/grocery'
+    | '/health'
     | '/help'
     | '/market'
+    | '/mini-atm'
+    | '/morning-goods'
+    | '/morning-milk'
     | '/orders'
+    | '/porter'
     | '/profile'
+    | '/restaurants'
+    | '/rooms'
+    | '/runner'
     | '/sell'
     | '/services'
+    | '/shops'
+    | '/skills'
+    | '/subscriptions'
+    | '/track'
+    | '/tutors'
+    | '/workers'
+    | '/categories/$slug'
+    | '/restaurants/$restaurantId'
+    | '/rooms/$roomId'
+    | '/shops/$shopId'
+    | '/stalls/$stallId'
+    | '/track/$orderId'
+    | '/tutors/$tutorId'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/99-store'
     | '/admin'
     | '/auth'
+    | '/categories'
     | '/delivery'
+    | '/demand'
     | '/food'
+    | '/grocery'
+    | '/health'
     | '/help'
     | '/market'
+    | '/mini-atm'
+    | '/morning-goods'
+    | '/morning-milk'
     | '/orders'
+    | '/porter'
     | '/profile'
+    | '/restaurants'
+    | '/rooms'
+    | '/runner'
     | '/sell'
     | '/services'
+    | '/shops'
+    | '/skills'
+    | '/subscriptions'
+    | '/track'
+    | '/tutors'
+    | '/workers'
+    | '/categories/$slug'
+    | '/restaurants/$restaurantId'
+    | '/rooms/$roomId'
+    | '/shops/$shopId'
+    | '/stalls/$stallId'
+    | '/track/$orderId'
+    | '/tutors/$tutorId'
   id:
     | '__root__'
     | '/'
+    | '/99-store'
     | '/admin'
     | '/auth'
+    | '/categories'
     | '/delivery'
+    | '/demand'
     | '/food'
+    | '/grocery'
+    | '/health'
     | '/help'
     | '/market'
+    | '/mini-atm'
+    | '/morning-goods'
+    | '/morning-milk'
     | '/orders'
+    | '/porter'
     | '/profile'
+    | '/restaurants'
+    | '/rooms'
+    | '/runner'
     | '/sell'
     | '/services'
+    | '/shops'
+    | '/skills'
+    | '/subscriptions'
+    | '/track'
+    | '/tutors'
+    | '/workers'
+    | '/categories_/$slug'
+    | '/restaurants_/$restaurantId'
+    | '/rooms_/$roomId'
+    | '/shops_/$shopId'
+    | '/stalls/$stallId'
+    | '/track_/$orderId'
+    | '/tutors_/$tutorId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  R99StoreRoute: typeof R99StoreRoute
   AdminRoute: typeof AdminRoute
   AuthRoute: typeof AuthRoute
+  CategoriesRoute: typeof CategoriesRoute
   DeliveryRoute: typeof DeliveryRoute
+  DemandRoute: typeof DemandRoute
   FoodRoute: typeof FoodRoute
+  GroceryRoute: typeof GroceryRoute
+  HealthRoute: typeof HealthRoute
   HelpRoute: typeof HelpRoute
   MarketRoute: typeof MarketRoute
+  MiniAtmRoute: typeof MiniAtmRoute
+  MorningGoodsRoute: typeof MorningGoodsRoute
+  MorningMilkRoute: typeof MorningMilkRoute
   OrdersRoute: typeof OrdersRoute
+  PorterRoute: typeof PorterRoute
   ProfileRoute: typeof ProfileRoute
+  RestaurantsRoute: typeof RestaurantsRoute
+  RoomsRoute: typeof RoomsRoute
+  RunnerRoute: typeof RunnerRoute
   SellRoute: typeof SellRoute
   ServicesRoute: typeof ServicesRoute
+  ShopsRoute: typeof ShopsRoute
+  SkillsRoute: typeof SkillsRoute
+  SubscriptionsRoute: typeof SubscriptionsRoute
+  TrackRoute: typeof TrackRoute
+  TutorsRoute: typeof TutorsRoute
+  WorkersRoute: typeof WorkersRoute
+  CategoriesSlugRoute: typeof CategoriesSlugRoute
+  RestaurantsRestaurantIdRoute: typeof RestaurantsRestaurantIdRoute
+  RoomsRoomIdRoute: typeof RoomsRoomIdRoute
+  ShopsShopIdRoute: typeof ShopsShopIdRoute
+  StallsStallIdRoute: typeof StallsStallIdRoute
+  TrackOrderIdRoute: typeof TrackOrderIdRoute
+  TutorsTutorIdRoute: typeof TutorsTutorIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -180,6 +505,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/99-store': {
+      id: '/99-store'
+      path: '/99-store'
+      fullPath: '/99-store'
+      preLoaderRoute: typeof R99StoreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin': {
@@ -196,6 +528,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/categories': {
+      id: '/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/delivery': {
       id: '/delivery'
       path: '/delivery'
@@ -203,11 +542,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DeliveryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/demand': {
+      id: '/demand'
+      path: '/demand'
+      fullPath: '/demand'
+      preLoaderRoute: typeof DemandRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/food': {
       id: '/food'
       path: '/food'
       fullPath: '/food'
       preLoaderRoute: typeof FoodRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grocery': {
+      id: '/grocery'
+      path: '/grocery'
+      fullPath: '/grocery'
+      preLoaderRoute: typeof GroceryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/health': {
+      id: '/health'
+      path: '/health'
+      fullPath: '/health'
+      preLoaderRoute: typeof HealthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/help': {
@@ -224,6 +584,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MarketRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/mini-atm': {
+      id: '/mini-atm'
+      path: '/mini-atm'
+      fullPath: '/mini-atm'
+      preLoaderRoute: typeof MiniAtmRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/morning-goods': {
+      id: '/morning-goods'
+      path: '/morning-goods'
+      fullPath: '/morning-goods'
+      preLoaderRoute: typeof MorningGoodsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/morning-milk': {
+      id: '/morning-milk'
+      path: '/morning-milk'
+      fullPath: '/morning-milk'
+      preLoaderRoute: typeof MorningMilkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/orders': {
       id: '/orders'
       path: '/orders'
@@ -231,11 +612,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/porter': {
+      id: '/porter'
+      path: '/porter'
+      fullPath: '/porter'
+      preLoaderRoute: typeof PorterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile': {
       id: '/profile'
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurants': {
+      id: '/restaurants'
+      path: '/restaurants'
+      fullPath: '/restaurants'
+      preLoaderRoute: typeof RestaurantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rooms': {
+      id: '/rooms'
+      path: '/rooms'
+      fullPath: '/rooms'
+      preLoaderRoute: typeof RoomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/runner': {
+      id: '/runner'
+      path: '/runner'
+      fullPath: '/runner'
+      preLoaderRoute: typeof RunnerRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sell': {
@@ -252,21 +661,137 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/shops': {
+      id: '/shops'
+      path: '/shops'
+      fullPath: '/shops'
+      preLoaderRoute: typeof ShopsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/skills': {
+      id: '/skills'
+      path: '/skills'
+      fullPath: '/skills'
+      preLoaderRoute: typeof SkillsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/subscriptions': {
+      id: '/subscriptions'
+      path: '/subscriptions'
+      fullPath: '/subscriptions'
+      preLoaderRoute: typeof SubscriptionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/track': {
+      id: '/track'
+      path: '/track'
+      fullPath: '/track'
+      preLoaderRoute: typeof TrackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutors': {
+      id: '/tutors'
+      path: '/tutors'
+      fullPath: '/tutors'
+      preLoaderRoute: typeof TutorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/workers': {
+      id: '/workers'
+      path: '/workers'
+      fullPath: '/workers'
+      preLoaderRoute: typeof WorkersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/categories_/$slug': {
+      id: '/categories_/$slug'
+      path: '/categories/$slug'
+      fullPath: '/categories/$slug'
+      preLoaderRoute: typeof CategoriesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/restaurants_/$restaurantId': {
+      id: '/restaurants_/$restaurantId'
+      path: '/restaurants/$restaurantId'
+      fullPath: '/restaurants/$restaurantId'
+      preLoaderRoute: typeof RestaurantsRestaurantIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rooms_/$roomId': {
+      id: '/rooms_/$roomId'
+      path: '/rooms/$roomId'
+      fullPath: '/rooms/$roomId'
+      preLoaderRoute: typeof RoomsRoomIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/shops_/$shopId': {
+      id: '/shops_/$shopId'
+      path: '/shops/$shopId'
+      fullPath: '/shops/$shopId'
+      preLoaderRoute: typeof ShopsShopIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stalls/$stallId': {
+      id: '/stalls/$stallId'
+      path: '/stalls/$stallId'
+      fullPath: '/stalls/$stallId'
+      preLoaderRoute: typeof StallsStallIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/track_/$orderId': {
+      id: '/track_/$orderId'
+      path: '/track/$orderId'
+      fullPath: '/track/$orderId'
+      preLoaderRoute: typeof TrackOrderIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutors_/$tutorId': {
+      id: '/tutors_/$tutorId'
+      path: '/tutors/$tutorId'
+      fullPath: '/tutors/$tutorId'
+      preLoaderRoute: typeof TutorsTutorIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  R99StoreRoute: R99StoreRoute,
   AdminRoute: AdminRoute,
   AuthRoute: AuthRoute,
+  CategoriesRoute: CategoriesRoute,
   DeliveryRoute: DeliveryRoute,
+  DemandRoute: DemandRoute,
   FoodRoute: FoodRoute,
+  GroceryRoute: GroceryRoute,
+  HealthRoute: HealthRoute,
   HelpRoute: HelpRoute,
   MarketRoute: MarketRoute,
+  MiniAtmRoute: MiniAtmRoute,
+  MorningGoodsRoute: MorningGoodsRoute,
+  MorningMilkRoute: MorningMilkRoute,
   OrdersRoute: OrdersRoute,
+  PorterRoute: PorterRoute,
   ProfileRoute: ProfileRoute,
+  RestaurantsRoute: RestaurantsRoute,
+  RoomsRoute: RoomsRoute,
+  RunnerRoute: RunnerRoute,
   SellRoute: SellRoute,
   ServicesRoute: ServicesRoute,
+  ShopsRoute: ShopsRoute,
+  SkillsRoute: SkillsRoute,
+  SubscriptionsRoute: SubscriptionsRoute,
+  TrackRoute: TrackRoute,
+  TutorsRoute: TutorsRoute,
+  WorkersRoute: WorkersRoute,
+  CategoriesSlugRoute: CategoriesSlugRoute,
+  RestaurantsRestaurantIdRoute: RestaurantsRestaurantIdRoute,
+  RoomsRoomIdRoute: RoomsRoomIdRoute,
+  ShopsShopIdRoute: ShopsShopIdRoute,
+  StallsStallIdRoute: StallsStallIdRoute,
+  TrackOrderIdRoute: TrackOrderIdRoute,
+  TutorsTutorIdRoute: TutorsTutorIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
