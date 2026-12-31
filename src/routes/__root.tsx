@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
@@ -161,6 +162,8 @@ if (typeof window !== "undefined") {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+  const isCategoryBrowser = pathname.startsWith("/categories/");
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
 
   useEffect(() => {
@@ -189,13 +192,23 @@ function RootComponent() {
               </span>
             </div>
           )}
-          <div className="flex min-h-screen flex-col overflow-x-clip bg-background pb-36 md:pb-0">
-            <AppHeader />
-            <main className="animate-tab-in mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:py-5">
+          <div
+            className={`flex flex-col overflow-x-clip bg-background ${
+              isCategoryBrowser ? "h-dvh overflow-hidden pb-0" : "min-h-screen pb-36 md:pb-0"
+            }`}
+          >
+            {!isCategoryBrowser && <AppHeader />}
+            <main
+              className={
+                isCategoryBrowser
+                  ? "min-h-0 w-full flex-1 overflow-hidden"
+                  : "animate-tab-in mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:py-5"
+              }
+            >
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
               <Outlet />
             </main>
-            <AppFooter />
+            {!isCategoryBrowser && <AppFooter />}
           </div>
           <AiAssistant />
           <CartBar />

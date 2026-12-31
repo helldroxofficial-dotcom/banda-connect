@@ -532,13 +532,13 @@ function Orders() {
                   </div>
 
                   <div className="mt-4 flex flex-col items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => void refetch()}
+                    <Link
+                      to="/track/$orderId"
+                      params={{ orderId: o.id }}
                       className="press rounded-full border border-primary/65 px-7 py-2 text-xs font-extrabold text-primary transition-colors hover:bg-primary hover:text-primary-foreground"
                     >
-                      {t("Track Your Order", "ऑर्डर ट्रैक करें")}
-                    </button>
+                      {t("Track Your Order Live →", "लाइव ट्रैक करें →")}
+                    </Link>
                     <button
                       type="button"
                       onClick={() => window.dispatchEvent(new CustomEvent("banda:open-ai"))}

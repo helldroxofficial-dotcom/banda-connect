@@ -108,20 +108,27 @@ export function MiniCollageCard({
   );
 }
 
-/** Blinkit "Continue browsing" dismissible card */
+/** Blinkit "Continue browsing" dismissible card with optional relative timestamp */
 export function RecentlyViewedCard({
   item,
   onOpen,
   onDismiss,
   label,
+  timeAgo,
 }: {
   item: SavedVisualItem;
   onOpen: () => void;
   onDismiss: () => void;
   label: string;
+  timeAgo?: string | undefined;
 }) {
   return (
-    <div className="soft-edge-shadow hover-lift relative w-[134px] shrink-0 overflow-hidden rounded-[26px] bg-cream/75 p-2">
+    <div className="soft-edge-shadow hover-lift relative w-[138px] shrink-0 overflow-hidden rounded-[26px] bg-cream/75 p-2">
+      {timeAgo && (
+        <span className="pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-full bg-obsidian/80 px-2 py-0.5 text-[8.5px] font-bold text-white backdrop-blur-sm">
+          {timeAgo}
+        </span>
+      )}
       <button
         type="button"
         aria-label="Remove"

@@ -88,12 +88,12 @@ const VISUAL_TABS: VisualTab[] = [
     accent: "emerald",
   },
   {
-    to: "/restaurants",
-    labelEn: "Meals",
-    labelHi: "भोजन",
+    to: "/food",
+    labelEn: "Food",
+    labelHi: "फूड",
     imageKey: "restaurant-anand",
     icon: UtensilsCrossed,
-    match: ["/restaurants", "/food"],
+    match: ["/restaurants", "/food", "/99-store", "/stalls"],
     accent: "amber",
   },
   {

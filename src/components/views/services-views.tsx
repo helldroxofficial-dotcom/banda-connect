@@ -132,7 +132,7 @@ const labCopy: Record<string, { en: string; hi: string }> = {
   l4: { en: "Thyroid Profile (T3 T4 TSH)", hi: "थायरॉइड प्रोफाइल (T3 T4 TSH)" },
 };
 
-const listingCopy: Record<
+export const listingCopy: Record<
   string,
   {
     meta: { en: string; hi: string };
@@ -604,56 +604,82 @@ export function HealthView({ showNav = true }: { showNav?: boolean }) {
 function ListingGrid({
   items,
   tone = "cream",
+  kind,
 }: {
   items: typeof rentListings;
   tone?: "cream" | "peach";
+  kind: "room" | "tutor";
 }) {
   const { t, lang } = useApp();
   const cardBg = tone === "peach" ? "bg-peach/65" : "bg-cream/85";
+  const thumbKey = kind === "room" ? "shop-general" : "shop-books";
   return (
     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((l) => (
-        <div
-          key={l.id}
-          className={`soft-edge-shadow hover-lift flex flex-col rounded-[28px] p-4 transition-all ${cardBg}`}
-        >
-          <div className="flex items-start justify-between gap-2">
-            <h2 className="editorial-italic text-[15.5px] font-black leading-snug text-foreground">
-              {l.title}
-            </h2>
-            <span
-              className={`shrink-0 rounded-full px-2.5 py-0.5 text-[9.5px] font-black uppercase ${
-                l.type === "demand"
-                  ? "bg-amber text-amber-foreground"
-                  : "bg-primary text-primary-foreground"
-              }`}
-            >
-              {l.type === "demand" ? t("Wanted", "चाहिए") : t("Open", "उपलब्ध")}
-            </span>
-          </div>
-          <p className="mt-1.5 text-xs font-semibold text-foreground/65">
-            {listingCopy[l.id]?.meta[lang] ?? l.meta}
-          </p>
-          <p className="mt-1 flex items-center gap-1 text-xs text-foreground/60">
-            <MapPin className="h-3 w-3 shrink-0 text-coral" />
-            {listingCopy[l.id]?.location[lang] ?? l.location} · {l.distanceKm} km
-          </p>
-          <div className="mt-auto flex items-center justify-between pt-3.5">
-            <span className="text-[15px] font-black text-coral tabular-nums">{l.price}</span>
-            <button
-              type="button"
-              onClick={() => toast.success(t("Contact request sent!", "संपर्क रिक्वेस्ट भेजी!"))}
-              className="press rounded-full bg-obsidian px-4 py-1.5 text-xs font-black text-amber shadow-soft"
-            >
-              {t("Contact", "संपर्क")}
-            </button>
-          </div>
-          <p className="mt-2.5 border-t border-foreground/10 pt-2 text-[11px] font-bold text-foreground/65">
-            {listingCopy[l.id]?.by[lang] ?? l.by} ·{" "}
-            <span className="text-primary">{l.rating} ★</span>
-          </p>
-        </div>
-      ))}
+      {items.map((l) => {
+        const cardInner = (
+          <>
+            <div className="relative mb-3 h-32 overflow-hidden rounded-[20px] bg-card shadow-soft">
+              <img
+                src={img(thumbKey)}
+                alt={l.title}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+              <span
+                className={`absolute right-2 top-2 rounded-full px-2.5 py-0.5 text-[9.5px] font-black uppercase shadow-sm ${
+                  l.type === "demand"
+                    ? "bg-amber text-amber-foreground"
+                    : "bg-primary text-primary-foreground"
+                }`}
+              >
+                {l.type === "demand" ? t("Wanted", "चाहिए") : t("Open", "उपलब्ध")}
+              </span>
+            </div>
+            <div className="flex items-start justify-between gap-2">
+              <h2 className="editorial-italic text-[15.5px] font-black leading-snug text-foreground">
+                {l.title}
+              </h2>
+            </div>
+            <p className="mt-1 text-xs font-semibold text-foreground/65">
+              {listingCopy[l.id]?.meta[lang] ?? l.meta}
+            </p>
+            <p className="mt-1 flex items-center gap-1 text-xs text-foreground/60">
+              <MapPin className="h-3 w-3 shrink-0 text-coral" />
+              {listingCopy[l.id]?.location[lang] ?? l.location} · {l.distanceKm} km
+            </p>
+            <div className="mt-auto flex items-center justify-between pt-3">
+              <span className="text-[15px] font-black text-coral tabular-nums">{l.price}</span>
+              <span className="inline-flex items-center rounded-full bg-obsidian px-3.5 py-1.5 text-[11px] font-black text-amber shadow-soft">
+                {t("View Details →", "डिटेल्स देखें →")}
+              </span>
+            </div>
+            <p className="mt-2.5 border-t border-foreground/10 pt-2 text-[11px] font-bold text-foreground/65">
+              {listingCopy[l.id]?.by[lang] ?? l.by} ·{" "}
+              <span className="text-primary">{l.rating} ★</span>
+            </p>
+          </>
+        );
+
+        return kind === "room" ? (
+          <Link
+            key={l.id}
+            to="/rooms/$roomId"
+            params={{ roomId: l.id }}
+            className={`group soft-edge-shadow hover-lift flex flex-col rounded-[28px] p-3.5 transition-all ${cardBg}`}
+          >
+            {cardInner}
+          </Link>
+        ) : (
+          <Link
+            key={l.id}
+            to="/tutors/$tutorId"
+            params={{ tutorId: l.id }}
+            className={`group soft-edge-shadow hover-lift flex flex-col rounded-[28px] p-3.5 transition-all ${cardBg}`}
+          >
+            {cardInner}
+          </Link>
+        );
+      })}
     </div>
   );
 }
@@ -691,7 +717,7 @@ export function RoomsView({ showNav = true }: { showNav?: boolean }) {
       </div>
 
       <DemandStrip category="rooms" />
-      <ListingGrid items={rentListings} tone="cream" />
+      <ListingGrid items={rentListings} tone="cream" kind="room" />
     </div>
   );
 }
@@ -733,7 +759,7 @@ export function TutorsView({ showNav = true }: { showNav?: boolean }) {
       </div>
 
       <DemandStrip category="tutors" />
-      <ListingGrid items={tutorListings} tone="peach" />
+      <ListingGrid items={tutorListings} tone="peach" kind="tutor" />
     </div>
   );
 }

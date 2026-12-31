@@ -3,18 +3,26 @@ import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
   Bell,
+  ChevronDown,
   ChevronRight,
   Globe,
   HelpCircle,
+  Home,
+  LocateFixed,
   MapPin,
+  Mic,
   Moon,
+  Plus,
   Search,
   Sparkles,
+  Store,
   Sun,
   User,
+  Wallet,
   X,
   Zap,
 } from "lucide-react";
+import { toast } from "sonner";
 import {
   Dialog,
   DialogContent,
@@ -56,11 +64,46 @@ export function AppHeader() {
   const { area, setArea, lang, setLang, theme, toggleTheme, t, user } = app;
   const [menuOpen, setMenuOpen] = useState(false);
   const [areaOpen, setAreaOpen] = useState(false);
+  const [areaSearch, setAreaSearch] = useState("");
+  const [locatingGps, setLocatingGps] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const [q, setQ] = useState("");
   const [hintIdx, setHintIdx] = useState(0);
   const navigate = useNavigate();
   const { data: products = [] } = useQuery(productsQuery());
+
+  const handleUseCurrentLocation = () => {
+    if (!navigator.geolocation) {
+      toast.error(
+        t("Location is not supported on this device.", "इस डिवाइस पर लोकेशन उपलब्ध नहीं है।"),
+      );
+      return;
+    }
+    setLocatingGps(true);
+    navigator.geolocation.getCurrentPosition(
+      () => {
+        setLocatingGps(false);
+        toast.success(
+          t("Live location detected! Delivery ETA: 15 mins.", "लाइव लोकेशन मिल गई! समय: 15 मिनट।"),
+        );
+        setAreaOpen(false);
+      },
+      () => {
+        setLocatingGps(false);
+        toast.error(
+          t(
+            "Allow location access or select your Banda area below.",
+            "लोकेशन अनुमति दें या नीचे अपना एरिया चुनें।",
+          ),
+        );
+      },
+      { enableHighAccuracy: true, timeout: 8000 },
+    );
+  };
+
+  const filteredAreas = AREAS.filter((a) =>
+    `${a} banda`.toLowerCase().includes(areaSearch.trim().toLowerCase()),
+  );
 
   useEffect(() => {
     const id = window.setInterval(() => {
@@ -82,7 +125,7 @@ export function AppHeader() {
       out.push({
         id: "hub-99store",
         title: "99 Store · Quick Bites & Famous Stalls",
-        sub: "Food Club · Street food under ₹99",
+        sub: "Food & 99 Store · Under ₹99",
         image: img("banner-99-store"),
         to: "/99-store",
       });
@@ -188,76 +231,210 @@ export function AppHeader() {
 
   const productById = (id: string) => products.find((p) => p.id === id);
 
-  const initials = (user?.email?.slice(0, 2) || "BG").toUpperCase();
+  const walletBalance = Number(app.profile?.wallet_balance ?? 0);
+  const displayAddress = app.profile?.address || `${area}, Banda`;
 
   return (
-    <header className="sticky top-0 z-50 bg-background/92 backdrop-blur-xl backdrop-saturate-150">
-      <div className="mx-auto max-w-5xl px-4 pb-2 pt-3">
-        {/* Reference Top Bar: Soft Circular Menu Button | Brand/Area (desktop) | Circular Bell + Avatar */}
-        <div className="flex items-center gap-3">
-          <button
-            type="button"
-            aria-label={t("Open menu", "मेनू खोलें")}
-            onClick={() => setMenuOpen(true)}
-            className="press grid h-11 w-11 shrink-0 place-items-center rounded-full bg-muted/90 text-foreground transition-colors hover:bg-muted"
-          >
-            {/* Clean 2-3 rounded horizontal menu bars matching reference icon */}
-            <svg width="18" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
-              <rect x="0" y="1" width="18" height="1.8" rx="0.9" fill="currentColor" />
-              <rect x="0" y="6.1" width="14" height="1.8" rx="0.9" fill="currentColor" />
-              <rect x="0" y="11.2" width="18" height="1.8" rx="0.9" fill="currentColor" />
-            </svg>
-          </button>
+    <header className="sticky top-0 z-50 bg-background/95 shadow-[0_6px_22px_-16px_oklch(0.16_0.03_150/0.22)] backdrop-blur-xl backdrop-saturate-150">
+      {/* Main Spacious Top Header Band (Matches reference screenshot hierarchy in BandaGo's main emerald/obsidian theme) */}
+      <div className="bg-gradient-to-b from-[#0d2a1b] via-[#123824] to-[#0e261a] text-white">
+        <div className="mx-auto max-w-5xl px-4 pb-3.5 pt-3.5 sm:pt-4">
+          {/* Row 1: Generous 3-line ETA + Distance + HOME address | Right Wallet(₹) + Dedicated User Icon */}
+          <div className="flex items-start justify-between gap-3">
+            {/* Desktop compact brand + menu */}
+            <div className="flex min-w-0 flex-1 items-start gap-2.5">
+              <button
+                type="button"
+                aria-label={t("Open menu", "मेनू खोलें")}
+                onClick={() => setMenuOpen(true)}
+                className="press mt-0.5 hidden h-10 w-10 shrink-0 place-items-center rounded-full bg-white/12 text-white hover:bg-white/20 md:grid"
+              >
+                <svg width="17" height="13" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+                  <rect x="0" y="1" width="18" height="1.8" rx="0.9" fill="currentColor" />
+                  <rect x="0" y="6.1" width="14" height="1.8" rx="0.9" fill="currentColor" />
+                  <rect x="0" y="11.2" width="18" height="1.8" rx="0.9" fill="currentColor" />
+                </svg>
+              </button>
 
-          {/* Compact Desktop Brand & Area */}
-          <Link to="/" className="press hidden shrink-0 items-center gap-2 md:flex">
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground shadow-soft">
-              <Zap className="h-4 w-4 fill-amber text-amber" strokeWidth={2.2} />
-            </span>
-            <span className="editorial-italic text-base font-black text-foreground">BandaGo</span>
-          </Link>
+              {/* Exact 3-line Blinkit-proportioned delivery ETA header */}
+              <button
+                type="button"
+                onClick={() => setAreaOpen(true)}
+                className="press flex min-w-0 flex-1 flex-col items-start text-left"
+              >
+                <span className="text-[12px] font-extrabold leading-none tracking-tight text-white/90">
+                  BandaGo in
+                </span>
 
-          {/* Center-Left Area Chip on Mobile (minimal & airy) */}
-          <button
-            type="button"
-            onClick={() => setAreaOpen(true)}
-            className="press flex min-w-0 items-center gap-1 rounded-full bg-muted/65 px-3 py-1.5 text-left transition-colors hover:bg-muted md:max-w-[180px]"
-          >
-            <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" strokeWidth={2.2} />
-            <span className="truncate text-[11.5px] font-bold text-foreground">{area}</span>
-          </button>
+                <div className="mt-1 flex flex-wrap items-center gap-2 leading-none">
+                  <span className="text-[25px] font-black tracking-tight text-white sm:text-[27px]">
+                    15 minutes
+                  </span>
+                  <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-white/14 px-2 py-1 text-[10.5px] font-bold text-white/95 ring-1 ring-white/12 backdrop-blur-sm">
+                    <Store className="h-3 w-3 text-amber" strokeWidth={2.3} />
+                    {t("960 m away", "960 मी. दूर")}
+                  </span>
+                </div>
 
-          {/* Desktop Inline Soft Pill Search Bar */}
-          <div className="relative hidden min-w-0 flex-1 md:block">
+                <div className="mt-1.5 flex max-w-full items-center gap-1 leading-none text-white/90">
+                  <span className="shrink-0 text-[12px] font-black uppercase tracking-tight text-white">
+                    HOME -
+                  </span>
+                  <span className="truncate text-[12.5px] font-medium text-white/85">
+                    {displayAddress}
+                  </span>
+                  <ChevronDown className="h-3.5 w-3.5 shrink-0 text-white" strokeWidth={2.8} />
+                </div>
+              </button>
+            </div>
+
+            {/* Desktop inline search bar */}
+            <div className="relative mt-1 hidden min-w-0 flex-1 md:block">
+              <Search
+                className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-foreground/65"
+                strokeWidth={2.1}
+              />
+              <input
+                value={q}
+                onChange={(e) => setQ(e.target.value)}
+                placeholder={searchPlaceholder}
+                className="h-11 w-full rounded-2xl bg-white pl-11 pr-[92px] text-[13.5px] font-medium text-foreground shadow-sm outline-none placeholder:text-muted-foreground focus:ring-2 focus:ring-amber/60"
+              />
+              {q ? (
+                <button
+                  type="button"
+                  aria-label="Clear search"
+                  onClick={() => setQ("")}
+                  className="press absolute right-2 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-muted"
+                >
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              ) : (
+                <div className="absolute right-1.5 top-1/2 flex h-8 -translate-y-1/2 items-center">
+                  <button
+                    type="button"
+                    aria-label={t("Voice search with AI", "आवाज़ से खोजें")}
+                    onClick={() =>
+                      window.dispatchEvent(
+                        new CustomEvent("banda:open-ai", { detail: { mode: "voice" } }),
+                      )
+                    }
+                    className="press grid h-8 w-9 place-items-center rounded-lg text-foreground/80 hover:bg-muted hover:text-primary"
+                  >
+                    <Mic className="h-4 w-4" strokeWidth={2.2} />
+                  </button>
+                  <span aria-hidden="true" className="h-5 w-px bg-border/90" />
+                  <button
+                    type="button"
+                    aria-label={t("Open BandaGo AI", "AI खोलें")}
+                    onClick={() =>
+                      window.dispatchEvent(
+                        new CustomEvent("banda:open-ai", { detail: { mode: "chat" } }),
+                      )
+                    }
+                    className="press grid h-8 w-9 place-items-center rounded-lg text-primary hover:bg-primary-soft/60"
+                  >
+                    <Sparkles className="h-4 w-4" strokeWidth={2.2} />
+                  </button>
+                </div>
+              )}
+              {hits.length > 0 && (
+                <SearchDropdown
+                  hits={hits}
+                  productById={productById}
+                  onSelect={(to) => {
+                    setQ("");
+                    void navigate({ to });
+                  }}
+                />
+              )}
+            </div>
+
+            {/* Right Action Circles: Wallet (₹0 badge) + Dedicated Profile User Icon (NEVER initials!) */}
+            <div className="flex shrink-0 items-center gap-2.5 pt-1">
+              <div className="hidden md:block">
+                <PWAInstallButton variant="header" />
+              </div>
+
+              <button
+                type="button"
+                aria-label={t("Menu", "मेनू")}
+                onClick={() => setMenuOpen(true)}
+                className="press hidden h-10 w-10 shrink-0 place-items-center rounded-full bg-white/12 text-white md:hidden"
+              >
+                <Bell className="h-4 w-4" />
+              </button>
+
+              <Link
+                to="/profile"
+                aria-label={t("BandaGo Wallet", "वॉलेट")}
+                className="press relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-black/35 text-amber ring-1 ring-white/15 backdrop-blur-sm transition-transform hover:scale-105"
+              >
+                <Wallet className="h-[20px] w-[20px]" strokeWidth={2.1} />
+                <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-obsidian px-1.5 py-[1px] text-[9.5px] font-black leading-none text-white ring-1 ring-white/25 tabular-nums">
+                  ₹{Math.round(walletBalance)}
+                </span>
+              </Link>
+
+              <Link
+                to="/profile"
+                aria-label={t("Account", "खाता")}
+                className="press relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-black/35 text-white ring-1 ring-white/20 backdrop-blur-sm transition-transform hover:scale-105"
+              >
+                <User className="h-[22px] w-[22px]" strokeWidth={2.2} fill="currentColor" />
+              </Link>
+            </div>
+          </div>
+
+          {/* Row 2 (Mobile): Clean Full-Width White Search Bar with Divider + Voice/AI Mic */}
+          <div className="relative mt-3.5 md:hidden">
             <Search
-              className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-              strokeWidth={2}
+              className="pointer-events-none absolute left-4 top-1/2 h-[19px] w-[19px] -translate-y-1/2 text-foreground/75"
+              strokeWidth={2.1}
             />
             <input
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder={searchPlaceholder}
-              className="h-11 w-full rounded-full bg-muted/85 pl-11 pr-16 text-[13.5px] font-medium text-foreground outline-none transition-all placeholder:text-muted-foreground focus:bg-card focus:ring-2 focus:ring-primary/20"
+              className="h-12 w-full rounded-2xl bg-white pl-11 pr-[96px] text-[14.5px] font-medium text-foreground shadow-[0_8px_20px_-10px_oklch(0_0_0/0.3)] outline-none placeholder:text-foreground/50 focus:ring-2 focus:ring-amber/60"
             />
             {q ? (
               <button
                 type="button"
                 aria-label="Clear search"
                 onClick={() => setQ("")}
-                className="press absolute right-2.5 top-1/2 grid h-7 w-7 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-card"
+                className="press absolute right-2.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-muted"
               >
-                <X className="h-3.5 w-3.5" />
+                <X className="h-4 w-4" />
               </button>
             ) : (
-              <button
-                type="button"
-                aria-label="Open Banda Mitra Voice AI"
-                onClick={() => window.dispatchEvent(new CustomEvent("banda:open-ai"))}
-                className="press absolute right-2 top-1/2 inline-flex h-7 items-center gap-1 -translate-y-1/2 rounded-full bg-obsidian px-2.5 text-[10px] font-extrabold text-obsidian-foreground"
-              >
-                <Sparkles className="h-3 w-3 text-amber" />
-                AI
-              </button>
+              <div className="absolute right-1.5 top-1/2 flex h-8 -translate-y-1/2 items-center">
+                <button
+                  type="button"
+                  aria-label={t("Voice search with AI", "आवाज़ से खोजें")}
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent("banda:open-ai", { detail: { mode: "voice" } }),
+                    )
+                  }
+                  className="press grid h-9 w-10 place-items-center rounded-lg text-foreground/85 hover:bg-muted hover:text-primary"
+                >
+                  <Mic className="h-[19px] w-[19px]" strokeWidth={2.2} />
+                </button>
+                <span aria-hidden="true" className="h-5 w-px bg-border/90" />
+                <button
+                  type="button"
+                  aria-label={t("Open BandaGo AI", "AI खोलें")}
+                  onClick={() =>
+                    window.dispatchEvent(
+                      new CustomEvent("banda:open-ai", { detail: { mode: "chat" } }),
+                    )
+                  }
+                  className="press grid h-9 w-10 place-items-center rounded-lg text-primary hover:bg-primary-soft/60"
+                >
+                  <Sparkles className="h-[19px] w-[19px]" strokeWidth={2.2} />
+                </button>
+              </div>
             )}
             {hits.length > 0 && (
               <SearchDropdown
@@ -270,77 +447,6 @@ export function AppHeader() {
               />
             )}
           </div>
-
-          {/* Right Circular Bell + Profile Avatar */}
-          <div className="ml-auto flex shrink-0 items-center gap-2">
-            <PWAInstallButton variant="header" />
-
-            <button
-              type="button"
-              aria-label={t("Notifications", "सूचनाएं")}
-              onClick={() => setBellOpen(true)}
-              className="press relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-muted/90 text-foreground transition-colors hover:bg-muted"
-            >
-              <Bell className="h-[19px] w-[19px]" strokeWidth={1.9} />
-              <span className="absolute right-2.5 top-2.5 h-2 w-2 rounded-full border-2 border-muted bg-primary" />
-            </button>
-
-            <Link
-              to="/profile"
-              aria-label={t("Profile", "प्रोफ़ाइल")}
-              className="press relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-amber text-xs font-black text-amber-foreground ring-2 ring-amber/60 ring-offset-2 ring-offset-background transition-transform hover:scale-105"
-            >
-              {user ? (
-                <span>{initials}</span>
-              ) : (
-                <User className="h-[19px] w-[19px]" strokeWidth={2.2} />
-              )}
-            </Link>
-          </div>
-        </div>
-
-        {/* Mobile Airy Full-Pill Search Bar (Exact Reference Look) */}
-        <div className="relative mt-3 md:hidden">
-          <Search
-            className="pointer-events-none absolute left-4 top-1/2 h-[18px] w-[18px] -translate-y-1/2 text-foreground/65"
-            strokeWidth={1.9}
-          />
-          <input
-            value={q}
-            onChange={(e) => setQ(e.target.value)}
-            placeholder={searchPlaceholder}
-            className="h-12 w-full rounded-full bg-muted/85 pl-11 pr-16 text-[14px] font-medium text-foreground outline-none transition-all placeholder:text-muted-foreground focus:bg-card focus:ring-2 focus:ring-primary/20"
-          />
-          {q ? (
-            <button
-              type="button"
-              aria-label="Clear search"
-              onClick={() => setQ("")}
-              className="press absolute right-2.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-muted-foreground hover:bg-card"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          ) : (
-            <button
-              type="button"
-              aria-label="Open Banda Mitra Voice AI"
-              onClick={() => window.dispatchEvent(new CustomEvent("banda:open-ai"))}
-              className="press absolute right-2 top-1/2 inline-flex h-8 items-center gap-1 -translate-y-1/2 rounded-full bg-obsidian px-3 text-[10.5px] font-extrabold text-obsidian-foreground shadow-soft"
-            >
-              <Sparkles className="h-3 w-3 text-amber" />
-              AI
-            </button>
-          )}
-          {hits.length > 0 && (
-            <SearchDropdown
-              hits={hits}
-              productById={productById}
-              onSelect={(to) => {
-                setQ("");
-                void navigate({ to });
-              }}
-            />
-          )}
         </div>
       </div>
 
@@ -451,34 +557,128 @@ export function AppHeader() {
       </Dialog>
 
       <Dialog open={areaOpen} onOpenChange={setAreaOpen}>
-        <DialogContent className="max-w-sm rounded-[32px]">
+        <DialogContent className="max-w-md overflow-hidden rounded-[32px] border-0 bg-cream p-5 shadow-[var(--shadow-lift)]">
           <DialogHeader>
-            <DialogTitle className="editorial-italic font-black">
-              {t("Choose your area", "अपना एरिया चुनें")}
+            <DialogTitle className="editorial-italic text-xl font-black text-foreground">
+              {t("Select delivery location", "डिलीवरी लोकेशन चुनें")}
             </DialogTitle>
-            <DialogDescription>
-              {t("BandaGo delivers across Banda city", "BandaGo पूरे बांदा शहर में डिलीवर करता है")}
+            <DialogDescription className="text-xs font-medium">
+              {t("Delivering fresh in 15 mins across Banda", "बांदा में 15 मिनट में ताज़ा डिलीवरी")}
             </DialogDescription>
           </DialogHeader>
-          <div className="grid gap-1.5">
-            {AREAS.map((a) => (
+
+          <div className="space-y-3 pt-1">
+            {/* Search input */}
+            <div className="relative">
+              <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+              <input
+                value={areaSearch}
+                onChange={(e) => setAreaSearch(e.target.value)}
+                placeholder={t(
+                  "Search area, colony or landmark…",
+                  "एरिया, कॉलोनी या लैंडमार्क खोजें…",
+                )}
+                className="h-11 w-full rounded-full bg-card pl-10 pr-4 text-sm font-medium outline-none ring-1 ring-border focus:ring-2 focus:ring-primary/35"
+              />
+            </div>
+
+            {/* Quick actions: Use current location & Add new address */}
+            <div className="divide-y divide-border/70 overflow-hidden rounded-[22px] bg-card shadow-soft">
               <button
-                key={a}
                 type="button"
-                onClick={() => {
-                  setArea(a);
-                  setAreaOpen(false);
-                }}
-                className={`press flex items-center justify-between rounded-2xl border p-3 text-left text-sm transition-colors ${
-                  a === area
-                    ? "border-primary bg-mint font-extrabold text-primary"
-                    : "border-border hover:bg-muted/60"
-                }`}
+                disabled={locatingGps}
+                onClick={handleUseCurrentLocation}
+                className="press flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-mint/40"
               >
-                <span>{a}, Banda</span>
-                <MapPin className="h-4 w-4 opacity-60" />
+                <span className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-primary-soft text-primary">
+                    <LocateFixed className="h-4 w-4" />
+                  </span>
+                  <span className="leading-tight">
+                    <span className="block text-[13px] font-black text-primary">
+                      {locatingGps
+                        ? t("Detecting GPS location…", "लोकेशन खोज रहे हैं…")
+                        : t("Use current location", "वर्तमान लोकेशन इस्तेमाल करें")}
+                    </span>
+                    <span className="text-[10.5px] font-semibold text-muted-foreground">
+                      {t("Using device GPS coordinates", "डिवाइस GPS द्वारा सत्यापित")}
+                    </span>
+                  </span>
+                </span>
+                <ChevronRight className="h-4 w-4 text-muted-foreground" />
               </button>
-            ))}
+
+              <Link
+                to="/profile"
+                onClick={() => setAreaOpen(false)}
+                className="press flex w-full items-center justify-between px-4 py-3 text-left transition-colors hover:bg-mint/40"
+              >
+                <span className="flex items-center gap-3">
+                  <span className="grid h-9 w-9 place-items-center rounded-full bg-amber-soft text-amber-foreground">
+                    <Plus className="h-4 w-4" />
+                  </span>
+                  <span className="text-[13px] font-black text-foreground">
+                    {t("Add new address", "नया पता जोड़ें")}
+                  </span>
+                </span>
+                <ChevronRight className="h-4 w-4 text-muted-foreground" />
+              </Link>
+            </div>
+
+            {/* Saved Home card */}
+            <div className="space-y-1.5">
+              <p className="px-1 text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
+                {t("Your saved address", "आपका सेव किया पता")}
+              </p>
+              <button
+                type="button"
+                onClick={() => setAreaOpen(false)}
+                className="press flex w-full items-start gap-3 rounded-[22px] bg-card p-3.5 text-left shadow-soft ring-1 ring-primary/30"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-2xl bg-mint text-primary">
+                  <Home className="h-5 w-5" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-black text-foreground">Home</span>
+                    <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[9.5px] font-black text-primary">
+                      {t("You're here", "आप यहाँ हैं")}
+                    </span>
+                  </div>
+                  <p className="mt-0.5 truncate text-xs font-medium text-muted-foreground">
+                    {app.profile?.address || `${area}, Banda, Uttar Pradesh`}
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            {/* All Banda Areas */}
+            <div className="space-y-1.5">
+              <p className="px-1 text-[11px] font-extrabold uppercase tracking-wider text-muted-foreground">
+                {t("Choose Banda area", "बांदा एरिया चुनें")}
+              </p>
+              <div className="grid max-h-48 gap-1.5 overflow-y-auto pr-0.5">
+                {filteredAreas.map((a) => (
+                  <button
+                    key={a}
+                    type="button"
+                    onClick={() => {
+                      setArea(a);
+                      setAreaSearch("");
+                      setAreaOpen(false);
+                    }}
+                    className={`press flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-left text-xs font-bold transition-colors ${
+                      a === area
+                        ? "bg-obsidian text-amber shadow-soft"
+                        : "bg-card text-foreground hover:bg-muted/70"
+                    }`}
+                  >
+                    <span>{a}, Banda</span>
+                    <MapPin className="h-3.5 w-3.5 opacity-70" />
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </DialogContent>
       </Dialog>

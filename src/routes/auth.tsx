@@ -221,13 +221,12 @@ function Auth() {
 
     const userName = existing?.name || displayName;
     const userPhone = existing?.phone || safePhone;
-    const userRole =
-      existing?.role ||
-      (cleanEmail.toLowerCase().includes("admin")
-        ? "admin"
+    const userRole: "user" | "admin" | "rider" =
+      existing?.role === "rider"
+        ? "rider"
         : cleanEmail.toLowerCase().includes("rider")
           ? "rider"
-          : "user");
+          : "user";
 
     // Save/update in registry
     saveStoredAccount({
@@ -277,7 +276,7 @@ function Auth() {
               {t("Free", "फ्री")}
             </span>
           </p>
-          <div className="grid grid-cols-3 gap-1.5 text-xs">
+          <div className="grid grid-cols-2 gap-2 text-xs">
             <button
               type="button"
               onClick={() => {
@@ -292,25 +291,9 @@ function Auth() {
                 );
                 void navigate({ to: "/" });
               }}
-              className="press rounded-xl bg-card p-2 font-bold text-foreground text-center border border-border hover:border-primary transition-colors"
+              className="press rounded-xl bg-card p-2.5 font-bold text-foreground text-center border border-border hover:border-primary transition-colors"
             >
               👤 {t("Customer", "ग्राहक")}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                loginLocal({
-                  name: "Admin Banda",
-                  email: "admin@bandabazaar.com",
-                  phone: "9415012346",
-                  role: "admin",
-                });
-                toast.success(t("Signed in as Admin", "एडमिन के रूप में साइन इन"));
-                void navigate({ to: "/admin" });
-              }}
-              className="press rounded-xl bg-card p-2 font-bold text-foreground text-center border border-border hover:border-primary transition-colors"
-            >
-              🛡️ {t("Admin", "एडमिन")}
             </button>
             <button
               type="button"
@@ -324,7 +307,7 @@ function Auth() {
                 toast.success(t("Signed in as Delivery Partner", "डिलीवरी पार्टनर साइन इन"));
                 void navigate({ to: "/delivery" });
               }}
-              className="press rounded-xl bg-card p-2 font-bold text-foreground text-center border border-border hover:border-primary transition-colors"
+              className="press rounded-xl bg-card p-2.5 font-bold text-foreground text-center border border-border hover:border-primary transition-colors"
             >
               🛵 {t("Rider", "राइडर")}
             </button>

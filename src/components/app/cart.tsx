@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import {
-  ArrowRight,
   BadgeIndianRupee,
   Check,
+  ChevronRight,
   Copy,
   ExternalLink,
   Layers,
@@ -26,48 +26,54 @@ import { img } from "@/lib/images";
 import { buildUpiUri, UPI_CONFIG } from "@/lib/payment-config";
 import { saveLocalRunnerOrder } from "@/lib/runner-parser";
 import { QtyButton } from "@/components/app/qty-button";
+import { SlideToOrder } from "@/components/app/slide-to-order";
 
 export function CartBar() {
-  const { cart, carts, totals, setCartOpen, cartOpen, t } = useApp();
+  const { cart, carts, setCartOpen, cartOpen, t } = useApp();
   const c = cart || carts;
+  const foodItems = c?.food?.items ?? [];
+  const marketItems = c?.market?.items ?? [];
+  const servicesItems = c?.services?.items ?? [];
   const foodCount = c?.food?.totals?.count ?? 0;
   const marketCount = c?.market?.totals?.count ?? 0;
   const servicesCount = c?.services?.totals?.count ?? 0;
   const totalCount = foodCount + marketCount + servicesCount;
-  const totalGrand =
-    (c?.food?.totals?.grand ?? 0) +
-      (c?.market?.totals?.grand ?? 0) +
-      (c?.services?.totals?.grand ?? 0) ||
-    (totals?.grand ?? 0);
 
   if (totalCount === 0 || cartOpen) return null;
 
+  const previewItems = [...marketItems, ...foodItems, ...servicesItems].slice(0, 3);
+
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[82px] z-40 px-4 pb-2 md:bottom-4">
+    <div className="pointer-events-none fixed inset-x-0 bottom-[78px] z-40 flex justify-center px-4 md:bottom-5">
       <button
         type="button"
         onClick={() => setCartOpen(true)}
-        className="animate-cart-bar press pointer-events-auto mx-auto flex w-full max-w-md items-center justify-between rounded-full bg-obsidian py-2 pl-3 pr-2 text-obsidian-foreground shadow-[0_18px_36px_-10px_oklch(0.14_0.02_150/0.55)] ring-1 ring-white/10"
+        className="animate-cart-bar press pointer-events-auto flex items-center gap-3 rounded-full bg-primary py-2 pl-2 pr-2.5 text-primary-foreground shadow-[0_14px_34px_-8px_oklch(0.42_0.165_148/0.62)] ring-2 ring-white/80"
       >
-        <span className="flex items-center gap-2.5 text-[13px] font-bold">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground shadow-soft">
-            <ShoppingBag className="h-4 w-4" />
-          </span>
-          <span className="flex flex-col text-left leading-tight">
-            <span className="text-[12.5px] font-black tabular-nums">
-              {totalCount} {t("items", "आइटम")} ·{" "}
-              <span className="text-amber">{rupees(totalGrand)}</span>
+        {/* Overlapping circular product thumbnails matching Blinkit floating cart */}
+        <span className="flex items-center -space-x-2.5 pl-0.5">
+          {previewItems.map((it, idx) => (
+            <span
+              key={`${it.id}-${idx}`}
+              style={{ zIndex: 3 - idx }}
+              className="relative h-9 w-9 overflow-hidden rounded-full bg-card ring-2 ring-white shadow-sm"
+            >
+              <img src={img(it.imageKey)} alt={it.name} className="h-full w-full object-cover" />
             </span>
-            {foodCount > 0 && marketCount > 0 && (
-              <span className="text-[10px] font-semibold opacity-75">
-                {foodCount} {t("Food", "फूड")} + {marketCount} {t("Market", "मार्केट")}
-              </span>
-            )}
+          ))}
+        </span>
+
+        <span className="flex flex-col pr-1 text-left leading-tight">
+          <span className="whitespace-nowrap text-[14px] font-black tracking-tight text-white">
+            {t("View cart", "कार्ट देखें")}
+          </span>
+          <span className="whitespace-nowrap text-[11px] font-bold text-white/90 tabular-nums">
+            {totalCount} {totalCount === 1 ? t("item", "आइटम") : t("items", "आइटम")}
           </span>
         </span>
-        <span className="flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-xs font-black text-primary-foreground">
-          {t("Checkout", "चेकआउट")}
-          <ArrowRight className="h-3.5 w-3.5" />
+
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-black/18 text-white">
+          <ChevronRight className="h-4 w-4" strokeWidth={2.8} />
         </span>
       </button>
     </div>
@@ -252,7 +258,7 @@ export function CartSheet() {
         currentCart.clear();
         setCartOpen(false);
         toast.success(t("Order placed! Tracking live.", "ऑर्डर हो गया! लाइव ट्रैक करें।"));
-        void navigate({ to: "/orders" });
+        void navigate({ to: "/track/$orderId", params: { orderId: mockOrderId } });
         return;
       }
 
@@ -272,7 +278,7 @@ export function CartSheet() {
       setCartOpen(false);
       void qc.invalidateQueries({ queryKey: ["orders"] });
       toast.success(t("Order placed! Track it live.", "ऑर्डर हो गया! लाइव ट्रैक करें।"));
-      void navigate({ to: "/orders", search: { order: data.id } });
+      void navigate({ to: "/track/$orderId", params: { orderId: data.id } });
     } catch (e) {
       setPlacing(false);
       toast.error(e instanceof Error ? e.message : "Error placing order");
@@ -371,7 +377,7 @@ export function CartSheet() {
             </span>
             <p className="editorial-italic mt-1 text-lg font-black text-foreground">
               {selectedSection === "food"
-                ? t("Food Club bag is empty", "फूड क्लब बैग खाली है")
+                ? t("Food bag is empty", "फूड बैग खाली है")
                 : selectedSection === "market"
                   ? t("Market bag is empty", "मार्केट बैग खाली है")
                   : t("Runner bag is empty", "रनर बैग खाली है")}
@@ -744,7 +750,7 @@ export function CartSheet() {
                       currentCart.clear();
                       setCartOpen(false);
                       setUpiIntent(null);
-                      void navigate({ to: "/orders" });
+                      void navigate({ to: "/track" });
                     }}
                     className="press flex w-full animate-pulse items-center justify-between rounded-full bg-primary py-2 pl-5 pr-2 text-sm font-black text-primary-foreground shadow-[0_14px_30px_-10px_oklch(0.5_0.165_148/0.6)]"
                   >
@@ -762,7 +768,7 @@ export function CartSheet() {
                       currentCart.clear();
                       setCartOpen(false);
                       setUpiIntent(null);
-                      void navigate({ to: "/orders" });
+                      void navigate({ to: "/track" });
                     }}
                     className="w-full py-1 text-center text-xs font-bold text-obsidian-foreground/65 hover:text-obsidian-foreground"
                   >
@@ -770,21 +776,15 @@ export function CartSheet() {
                   </button>
                 </div>
               ) : (
-                <button
-                  type="button"
-                  disabled={placing}
-                  onClick={() => void placeOrder()}
-                  className="press flex w-full items-center justify-between rounded-full bg-primary py-2 pl-6 pr-2 text-sm font-black text-primary-foreground shadow-[0_14px_30px_-10px_oklch(0.5_0.165_148/0.6)] disabled:opacity-60"
-                >
-                  <span>
-                    {placing
-                      ? t("Placing order…", "ऑर्डर हो रहा है…")
-                      : `${t("Place Order", "ऑर्डर करें")} · ${rupees(totals.grand)}`}
-                  </span>
-                  <span className="grid h-10 w-10 place-items-center rounded-full bg-obsidian text-amber">
-                    <ArrowRight className="h-5 w-5" />
-                  </span>
-                </button>
+                <SlideToOrder
+                  label={t("Slide to place order", "ऑर्डर के लिए स्लाइड करें")}
+                  priceLabel={rupees(totals.grand)}
+                  confirmedLabel={t("Order placed!", "ऑर्डर हो गया!")}
+                  busy={placing}
+                  disabled={isBelowMinMarket}
+                  onComplete={() => placeOrder()}
+                  tone="emerald"
+                />
               )}
             </div>
           </div>

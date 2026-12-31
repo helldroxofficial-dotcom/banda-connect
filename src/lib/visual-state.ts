@@ -16,7 +16,22 @@ export type SavedVisualItem = {
   perKg?: number;
   section?: "market" | "food";
   kind?: "grocery" | "street" | "restaurant";
+  viewedAt?: number;
+  subLabel?: string;
 };
+
+export function formatViewedAgo(viewedAt: number | undefined, lang: "en" | "hi" = "en"): string {
+  if (!viewedAt) return lang === "hi" ? "हाल में देखा" : "Viewed recently";
+  const diffMs = Math.max(0, Date.now() - viewedAt);
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 2) return lang === "hi" ? "अभी देखा" : "Just now";
+  if (mins < 60) return lang === "hi" ? `${mins} मि. पहले` : `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return lang === "hi" ? `${hrs} घंटे पहले` : `${hrs}h ago`;
+  const days = Math.floor(hrs / 24);
+  if (days === 1) return lang === "hi" ? "1 दिन पहले" : "1 day ago";
+  return lang === "hi" ? `${days} दिन पहले` : `${days} days ago`;
+}
 
 function readList<T>(key: string): T[] {
   if (typeof window === "undefined") return [];
@@ -59,7 +74,9 @@ export function useWishlist() {
   const toggle = useCallback((item: SavedVisualItem) => {
     const current = readList<SavedVisualItem>(WISHLIST_KEY);
     const exists = current.some((i) => i.id === item.id);
-    const next = exists ? current.filter((i) => i.id !== item.id) : [item, ...current].slice(0, 24);
+    const next = exists
+      ? current.filter((i) => i.id !== item.id)
+      : [{ ...item, viewedAt: Date.now() }, ...current].slice(0, 24);
     writeList(WISHLIST_KEY, next, WISHLIST_EVENT);
     setItems(next);
     return !exists;
@@ -76,7 +93,8 @@ export function useWishlist() {
 
 export function recordRecentlyViewed(item: SavedVisualItem) {
   const current = readList<SavedVisualItem>(RECENT_KEY).filter((i) => i.id !== item.id);
-  writeList(RECENT_KEY, [item, ...current].slice(0, 12), RECENT_EVENT);
+  const stamped: SavedVisualItem = { ...item, viewedAt: Date.now() };
+  writeList(RECENT_KEY, [stamped, ...current].slice(0, 12), RECENT_EVENT);
 }
 
 export function useRecentlyViewed() {

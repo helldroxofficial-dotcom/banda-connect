@@ -93,6 +93,101 @@
   --animate-orbit-a: orbit-a 5.4s ease-in-out infinite;
   --animate-orbit-b: orbit-b 6.6s ease-in-out infinite;
   --animate-orbit-c: orbit-c 7.2s ease-in-out infinite;
+  --animate-marquee: marquee-scroll 22s linear infinite;
+  --animate-disco-spin: disco-spin 9s linear infinite;
+  --animate-confetti-a: confetti-float-a 4.8s ease-in-out infinite;
+  --animate-confetti-b: confetti-float-b 5.6s ease-in-out infinite;
+  --animate-twinkle: twinkle 2.4s ease-in-out infinite;
+  --animate-deal-in: deal-in 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-ai-burst: ai-burst 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  --animate-ai-ring: ai-ring 0.62s ease-out forwards;
+
+  @keyframes ai-burst {
+    0% {
+      transform: scale(0.2);
+      opacity: 0;
+    }
+    45% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.65);
+      opacity: 0;
+    }
+  }
+  @keyframes ai-ring {
+    0% {
+      transform: scale(0.35);
+      opacity: 0.9;
+    }
+    100% {
+      transform: scale(2.8);
+      opacity: 0;
+    }
+  }
+
+  @keyframes marquee-scroll {
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
+    }
+  }
+  @keyframes disco-spin {
+    0% {
+      transform: rotate(0deg) scale(1);
+    }
+    50% {
+      transform: rotate(180deg) scale(1.06);
+    }
+    100% {
+      transform: rotate(360deg) scale(1);
+    }
+  }
+  @keyframes confetti-float-a {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      opacity: 0.75;
+    }
+    50% {
+      transform: translate3d(6px, -14px, 0) rotate(28deg);
+      opacity: 1;
+    }
+  }
+  @keyframes confetti-float-b {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0) rotate(0deg);
+      opacity: 0.65;
+    }
+    50% {
+      transform: translate3d(-7px, 10px, 0) rotate(-32deg);
+      opacity: 1;
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.85);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.22);
+    }
+  }
+  @keyframes deal-in {
+    0% {
+      opacity: 0;
+      transform: translate3d(18px, 0, 0) scale(0.97);
+    }
+    100% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
 
   @keyframes badge-pop {
     0% {

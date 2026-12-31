@@ -10,16 +10,28 @@ import { MorningProductCard } from "@/components/app/morning-card";
 import { SwipeCardDeck, type SwipeDeckCard } from "@/components/app/swipe-card-deck";
 import {
   BackToTopPill,
+  MiniCollageCard,
   RecentlyViewedCard,
   SeeAllPill,
   VisualCategoryGrid,
 } from "@/components/app/blinkit-ui";
+import {
+  AutoSlidingPromoPills,
+  CountdownPartyHero,
+  FeaturedThisWeekRow,
+  HousefullSaleBanner,
+} from "@/components/app/blinkit-home-sections";
 import { ProductDetailSheet, type DetailModalItem } from "@/components/app/product-detail-sheet";
 import { useApp, rupees } from "@/lib/app-store";
 import { useCms } from "@/lib/cms-store";
 import { img } from "@/lib/images";
 import { morningGoodsItems, morningMilkItems } from "@/lib/morning-data";
-import { useRecentlyViewed, useWishlist, type SavedVisualItem } from "@/lib/visual-state";
+import {
+  formatViewedAgo,
+  useRecentlyViewed,
+  useWishlist,
+  type SavedVisualItem,
+} from "@/lib/visual-state";
 import { PWAInstallButton } from "@/components/app/pwa-install-button";
 
 export const Route = createFileRoute("/")({
@@ -257,6 +269,12 @@ function Home() {
         </div>
       )}
 
+      {/* 0. New Year 2027 Animated Party Countdown Deals Hero */}
+      <CountdownPartyHero />
+
+      {/* 0.5 Auto-Sliding Mini Promo Pills Strip */}
+      <AutoSlidingPromoPills />
+
       {/* 1. Reference-Exact Store Header + Tilted Overlapping Squircle Cards + Offers for you */}
       {hs.hero && (
         <section className="space-y-5">
@@ -411,6 +429,9 @@ function Home() {
         </section>
       )}
 
+      {/* 1.5 HOUSEFULL SALE & New Year 2027 Resolution Specials Banner */}
+      <HousefullSaleBanner />
+
       {/* 2. TOP PRIORITY: MorningMilk — Fresh Dairy Horizontal Slider */}
       <section>
         <div className="mb-2.5 flex items-end justify-between gap-2">
@@ -518,11 +539,65 @@ function Home() {
         </section>
       )}
 
-      {/* 5. Lightweight Personal Rails (only render if user has items) */}
+      {/* 4.5 Blinkit-style "Frequently bought" Mini-Collage Row */}
+      <section className="space-y-2.5">
+        <div className="flex items-center justify-between">
+          <h2 className="section-title">{t("Frequently bought", "अक्सर खरीदे गए")}</h2>
+          <Link to="/grocery" className="text-xs font-extrabold text-primary hover:underline">
+            {t("See all", "सभी देखें")} →
+          </Link>
+        </div>
+        <div className="no-scrollbar -mx-4 flex gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+          <MiniCollageCard
+            label={t("Morning Dairy", "सुबह की डेयरी")}
+            images={[
+              "morning-milk-bottle",
+              "morning-dahi-bowl",
+              "morning-malai-paneer",
+              "morning-chaach-glass",
+            ]}
+            extraCount={4}
+            to="/morning-milk"
+          />
+          <MiniCollageCard
+            label={t("Veggies & Salads", "सब्ज़ी व सलाद")}
+            images={[
+              "morning-sabzi-basket",
+              "morning-salad-box",
+              "morning-fruit-bowl",
+              "morning-fresh-juice",
+            ]}
+            extraCount={6}
+            to="/morning-goods"
+          />
+          <MiniCollageCard
+            label={t("Chips & Chaat", "चाट व स्नैक्स")}
+            images={["street-golgappe", "street-samosa", "street-momos", "street-tikki"]}
+            extraCount={9}
+            to="/99-store"
+          />
+          <MiniCollageCard
+            label={t("Kitchen Staples", "किचन राशन")}
+            images={["grocery-atta", "grocery-rice", "grocery-pulses", "grocery-mustard-oil"]}
+            extraCount={12}
+            to="/grocery"
+          />
+        </div>
+      </section>
+
+      {/* 4.8 Featured this week + NEW LAUNCH Dark Spotlight */}
+      <FeaturedThisWeekRow />
+
+      {/* 5. Lightweight Personal Rails with Timestamps */}
       {recent.items.length > 0 && (
         <section className="space-y-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="section-title">{t("Continue browsing", "फिर से देखें")}</h2>
+            <div>
+              <h2 className="section-title">{t("Continue browsing for", "फिर से देखें")}</h2>
+              <p className="text-[11px] font-medium text-muted-foreground">
+                {t("Pick up where you left off", "जहाँ छोड़ा था वहीं से शुरू करें")}
+              </p>
+            </div>
             <button
               type="button"
               onClick={recent.clear}
@@ -537,6 +612,7 @@ function Home() {
                 key={it.id}
                 item={it}
                 label={rupees(it.price)}
+                timeAgo={formatViewedAgo(it.viewedAt, lang)}
                 onOpen={() => setSheetItem(toDetailItem(it))}
                 onDismiss={() => recent.dismiss(it.id)}
               />
@@ -562,6 +638,7 @@ function Home() {
                 key={it.id}
                 item={it}
                 label={`${rupees(it.price)} · ${it.unit}`}
+                timeAgo={it.viewedAt ? formatViewedAgo(it.viewedAt, lang) : undefined}
                 onOpen={() => setSheetItem(toDetailItem(it))}
                 onDismiss={() => {
                   wishlist.remove(it.id);

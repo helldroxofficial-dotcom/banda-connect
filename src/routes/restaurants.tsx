@@ -1,16 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { RestaurantsView } from "@/components/views/food-views";
+import { FoodHubView } from "@/components/views/food-views";
 
 export const Route = createFileRoute("/restaurants")({
   head: () => ({
     meta: [
-      { title: "Restaurants & Family Kitchens | BandaGo" },
+      { title: "Food & Meals — BandaGo" },
       {
         name: "description",
         content:
-          "Order thalis, biryani, North Indian, and Chinese freshly packed from top Banda restaurants.",
+          "Explore the full BandaGo Food Hub with 99 Store bites, famous stalls, thalis, biryani and family meals.",
       },
     ],
   }),
-  component: () => <RestaurantsView />,
+  component: () => <FoodHubView initialCategory="all" />,
 });
