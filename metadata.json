@@ -1,0 +1,7 @@
+{
+  "name": "Banda Connect",
+  "description": "Banda Super App: local services, grocery delivery, marketplace, and hyperlocal directory for Banda.",
+  "permissions": [],
+  "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

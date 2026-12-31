@@ -1,36 +1,87 @@
-import { CalendarDays, Home, LifeBuoy, ShoppingBag, Soup, Wrench } from "lucide-react";
-import { Link } from "@tanstack/react-router";
+import { Home, ShoppingBasket, User } from "lucide-react";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useApp } from "@/lib/app-store";
 
 export function BottomNav() {
-  const { t } = useApp();
-  const tabs = [
-    { to: "/", icon: Home, label: t("Home", "होम"), exact: true },
-    { to: "/food", icon: Soup, label: t("Food", "फूड"), exact: false },
-    { to: "/market", icon: ShoppingBag, label: t("Market", "बाज़ार"), exact: false },
-    { to: "/services", icon: Wrench, label: t("Services", "सेवाएं"), exact: false },
-    { to: "/orders", icon: LifeBuoy, label: t("Orders", "ऑर्डर"), exact: false },
-    { to: "/profile", icon: CalendarDays, label: t("Profile", "प्रोफ़ाइल"), exact: false },
-  ];
+  const app = useApp();
+  const { t, setCartOpen } = app;
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
+
+  const foodCount =
+    app?.cart?.food?.totals?.count ??
+    app?.carts?.food?.totals?.count ??
+    app?.food?.totals?.count ??
+    0;
+  const marketCount =
+    app?.cart?.market?.totals?.count ??
+    app?.carts?.market?.totals?.count ??
+    app?.market?.totals?.count ??
+    0;
+  const servicesCount =
+    app?.cart?.services?.totals?.count ??
+    app?.carts?.services?.totals?.count ??
+    app?.services?.totals?.count ??
+    0;
+  const totalCount = (app?.totals?.count ?? 0) || foodCount + marketCount + servicesCount;
+
+  const isHome = pathname === "/";
+  const isProfile =
+    pathname === "/profile" ||
+    pathname.startsWith("/profile/") ||
+    pathname === "/orders" ||
+    pathname.startsWith("/orders/");
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-40 border-t border-border/70 bg-card/85 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl">
-      <div className="mx-auto grid max-w-3xl grid-cols-6 px-1">
-        {tabs.map(({ to, icon: Icon, label, exact }) => (
-          <Link
-            key={to}
-            to={to}
-            activeOptions={{ exact }}
-            className="press group relative flex flex-col items-center gap-1 pb-2 pt-2.5 text-[10px] font-semibold text-muted-foreground transition-colors data-[status=active]:text-primary"
-          >
-            <span className="absolute inset-x-4 top-0 h-0.5 rounded-full bg-primary opacity-0 transition-opacity group-data-[status=active]:opacity-100" />
-            <span className="grid h-8 w-10 place-items-center rounded-full transition-colors group-data-[status=active]:bg-primary-soft">
-              <Icon className="h-[17px] w-[17px]" strokeWidth={2.2} />
+    <div className="pointer-events-none fixed inset-x-0 bottom-3.5 z-40 px-4 pb-[env(safe-area-inset-bottom)] md:hidden">
+      <nav
+        aria-label={t("Primary navigation", "मुख्य नेविगेशन")}
+        className="dock-glass pointer-events-auto mx-auto flex w-fit items-center gap-2 rounded-full p-1.5"
+      >
+        <Link
+          to="/"
+          aria-label={t("Home", "होम")}
+          className={`press grid h-[52px] w-[52px] place-items-center rounded-full transition-all duration-300 ${
+            isHome
+              ? "bg-obsidian text-obsidian-foreground shadow-[0_8px_20px_-6px_oklch(0.12_0.02_125/0.55)]"
+              : "bg-card/55 text-foreground/80 hover:bg-card/85"
+          }`}
+        >
+          <Home
+            className="h-[21px] w-[21px]"
+            strokeWidth={isHome ? 2.2 : 1.9}
+            fill={isHome ? "currentColor" : "none"}
+          />
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setCartOpen(true)}
+          aria-label={t("Open Bag", "बैग खोलें")}
+          className="press relative grid h-[52px] w-[52px] place-items-center rounded-full bg-card/55 text-foreground/85 transition-all duration-300 hover:bg-card/85"
+        >
+          <ShoppingBasket className="h-[21px] w-[21px]" strokeWidth={1.9} />
+          {totalCount > 0 && (
+            <span
+              key={totalCount}
+              className="animate-badge-pop absolute right-1.5 top-1.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-primary px-1 text-[9.5px] font-black text-primary-foreground shadow-soft tabular-nums"
+            >
+              {totalCount}
             </span>
-            <span className="tracking-tight">{label}</span>
-          </Link>
-        ))}
-      </div>
-    </nav>
+          )}
+        </button>
+
+        <Link
+          to="/profile"
+          aria-label={t("Account", "खाता")}
+          className={`press grid h-[52px] w-[52px] place-items-center rounded-full transition-all duration-300 ${
+            isProfile
+              ? "bg-obsidian text-obsidian-foreground shadow-[0_8px_20px_-6px_oklch(0.12_0.02_125/0.55)]"
+              : "bg-card/55 text-foreground/80 hover:bg-card/85"
+          }`}
+        >
+          <User className="h-[21px] w-[21px]" strokeWidth={isProfile ? 2.2 : 1.9} />
+        </Link>
+      </nav>
+    </div>
   );
 }

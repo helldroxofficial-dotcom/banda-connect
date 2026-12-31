@@ -107,16 +107,8 @@ export const streetItems: StreetItem[] = [
 
 /** Which items each stall actually sells (price override optional). */
 export const stallMenus: Record<string, { itemId: string; price?: number }[]> = {
-  f1: [
-    { itemId: "sf-tikki" },
-    { itemId: "sf-golgappe" },
-    { itemId: "sf-samosa", price: 28 },
-  ],
-  f2: [
-    { itemId: "sf-samosa" },
-    { itemId: "sf-kachori" },
-    { itemId: "sf-tikki", price: 45 },
-  ],
+  f1: [{ itemId: "sf-tikki" }, { itemId: "sf-golgappe" }, { itemId: "sf-samosa", price: 28 }],
+  f2: [{ itemId: "sf-samosa" }, { itemId: "sf-kachori" }, { itemId: "sf-tikki", price: 45 }],
   f3: [{ itemId: "sf-momos" }, { itemId: "sf-tikki", price: 45 }],
   f4: [{ itemId: "sf-golgappe" }, { itemId: "sf-samosa", price: 26 }],
 };
@@ -482,15 +474,14 @@ export const faqs = [
     a: "₹149 se upar ke order par delivery bilkul free. ₹100 se kam ke order par ₹15 aur express (15 min) delivery par ₹25 lagta hai.",
   },
   {
-    q: "Mini-ATM (ghar par cash) kaise milta hai?",
-    a: "₹500 se ₹5,000 tak cash request kijiye, ₹20 convenience fee. Rider aapke ghar OTP verify karke cash deta hai aur amount aapke wallet/UPI se cut hota hai.",
+    q: "MorningMilk Daily Subscribe kaise kaam karta hai?",
+    a: "Milk, dahi aur chaach cards par 'Daily Subscribe' toggle on karein. Har roz subah 8 baje taaza dairy aapke darwaze par — kabhi bhi pause ya badal sakte hain.",
   },
   {
     q: "Local Bites me rider stall se kaise laata hai?",
     a: "Zero-tech stalls ke liye rider khud stall par cash/UPI pay karta hai aur 20-30 min me aapko deliver karta hai. Aap app me hi pay karte hain.",
   },
 ];
-
 
 /** Items each local shop sells — used by the shop detail page. */
 export type ShopItem = {
@@ -506,21 +497,120 @@ export type ShopItem = {
 
 export const shopMenus: Record<string, ShopItem[]> = {
   sh1: [
-    { id: "sh1-gulab", name: "Gulab Jamun (250 g)", hindi: "गुलाब जामुन (250 ग्राम)", price: 90, mrp: 110, unit: "250 g box", unitHindi: "250 ग्राम डिब्बा", imageKey: "grocery-sugar" },
-    { id: "sh1-peda", name: "Desi Peda (250 g)", hindi: "देसी पेड़ा (250 ग्राम)", price: 120, mrp: 140, unit: "250 g box", unitHindi: "250 ग्राम डिब्बा", imageKey: "grocery-ghee" },
-    { id: "sh1-cake", name: "Fresh Cream Cake (500 g)", hindi: "फ्रेश क्रीम केक (500 ग्राम)", price: 340, mrp: 400, unit: "500 g", unitHindi: "500 ग्राम", imageKey: "grocery-butter" },
-    { id: "sh1-rusk", name: "Bakery Rusk", hindi: "बेकरी रस्क", price: 45, mrp: 55, unit: "300 g pack", unitHindi: "300 ग्राम पैक", imageKey: "grocery-biscuits" },
+    {
+      id: "sh1-gulab",
+      name: "Gulab Jamun (250 g)",
+      hindi: "गुलाब जामुन (250 ग्राम)",
+      price: 90,
+      mrp: 110,
+      unit: "250 g box",
+      unitHindi: "250 ग्राम डिब्बा",
+      imageKey: "grocery-sugar",
+    },
+    {
+      id: "sh1-peda",
+      name: "Desi Peda (250 g)",
+      hindi: "देसी पेड़ा (250 ग्राम)",
+      price: 120,
+      mrp: 140,
+      unit: "250 g box",
+      unitHindi: "250 ग्राम डिब्बा",
+      imageKey: "grocery-ghee",
+    },
+    {
+      id: "sh1-cake",
+      name: "Fresh Cream Cake (500 g)",
+      hindi: "फ्रेश क्रीम केक (500 ग्राम)",
+      price: 340,
+      mrp: 400,
+      unit: "500 g",
+      unitHindi: "500 ग्राम",
+      imageKey: "grocery-butter",
+    },
+    {
+      id: "sh1-rusk",
+      name: "Bakery Rusk",
+      hindi: "बेकरी रस्क",
+      price: 45,
+      mrp: 55,
+      unit: "300 g pack",
+      unitHindi: "300 ग्राम पैक",
+      imageKey: "grocery-biscuits",
+    },
   ],
   sh2: [
-    { id: "sh2-soap", name: "Bathing Soap (pack of 3)", hindi: "नहाने का साबुन (3 का पैक)", price: 105, mrp: 130, unit: "3 x 100 g", unitHindi: "3 x 100 ग्राम", imageKey: "grocery-salt" },
-    { id: "sh2-shampoo", name: "Shampoo Bottle", hindi: "शैम्पू बोतल", price: 175, mrp: 210, unit: "340 ml", unitHindi: "340 मि.ली.", imageKey: "grocery-mustard-oil" },
-    { id: "sh2-detergent", name: "Detergent Powder", hindi: "डिटर्जेंट पाउडर", price: 210, mrp: 250, unit: "1 kg", unitHindi: "1 किलो", imageKey: "grocery-atta" },
-    { id: "sh2-cream", name: "Face Cream", hindi: "फेस क्रीम", price: 99, mrp: 125, unit: "50 g", unitHindi: "50 ग्राम", imageKey: "grocery-butter" },
+    {
+      id: "sh2-soap",
+      name: "Bathing Soap (pack of 3)",
+      hindi: "नहाने का साबुन (3 का पैक)",
+      price: 105,
+      mrp: 130,
+      unit: "3 x 100 g",
+      unitHindi: "3 x 100 ग्राम",
+      imageKey: "grocery-salt",
+    },
+    {
+      id: "sh2-shampoo",
+      name: "Shampoo Bottle",
+      hindi: "शैम्पू बोतल",
+      price: 175,
+      mrp: 210,
+      unit: "340 ml",
+      unitHindi: "340 मि.ली.",
+      imageKey: "grocery-mustard-oil",
+    },
+    {
+      id: "sh2-detergent",
+      name: "Detergent Powder",
+      hindi: "डिटर्जेंट पाउडर",
+      price: 210,
+      mrp: 250,
+      unit: "1 kg",
+      unitHindi: "1 किलो",
+      imageKey: "grocery-atta",
+    },
+    {
+      id: "sh2-cream",
+      name: "Face Cream",
+      hindi: "फेस क्रीम",
+      price: 99,
+      mrp: 125,
+      unit: "50 g",
+      unitHindi: "50 ग्राम",
+      imageKey: "grocery-butter",
+    },
   ],
   sh3: [
-    { id: "sh3-notebook", name: "Notebook (pack of 5)", hindi: "कॉपी (5 का पैक)", price: 160, mrp: 200, unit: "5 x 100 pages", unitHindi: "5 x 100 पेज", imageKey: "grocery-biscuits" },
-    { id: "sh3-pen", name: "Gel Pen (pack of 10)", hindi: "जेल पेन (10 का पैक)", price: 90, mrp: 110, unit: "10 pcs", unitHindi: "10 पीस", imageKey: "grocery-namkeen" },
-    { id: "sh3-notes", name: "UP Board Exam Notes", hindi: "यूपी बोर्ड एग्ज़ाम नोट्स", price: 220, mrp: 260, unit: "1 set", unitHindi: "1 सेट", imageKey: "grocery-tea" },
+    {
+      id: "sh3-notebook",
+      name: "Notebook (pack of 5)",
+      hindi: "कॉपी (5 का पैक)",
+      price: 160,
+      mrp: 200,
+      unit: "5 x 100 pages",
+      unitHindi: "5 x 100 पेज",
+      imageKey: "grocery-biscuits",
+    },
+    {
+      id: "sh3-pen",
+      name: "Gel Pen (pack of 10)",
+      hindi: "जेल पेन (10 का पैक)",
+      price: 90,
+      mrp: 110,
+      unit: "10 pcs",
+      unitHindi: "10 पीस",
+      imageKey: "grocery-namkeen",
+    },
+    {
+      id: "sh3-notes",
+      name: "UP Board Exam Notes",
+      hindi: "यूपी बोर्ड एग्ज़ाम नोट्स",
+      price: 220,
+      mrp: 260,
+      unit: "1 set",
+      unitHindi: "1 सेट",
+      imageKey: "grocery-tea",
+    },
   ],
 };
 
@@ -534,47 +624,498 @@ export const FOOD_FEES = {
   restaurantDelivery: 29,
 };
 
+export type RunnerStepAction = "buy" | "pickup" | "pay" | "errand" | "drop";
+
 export type RunnerStep = {
-  /** "pickup" | "drop" | "errand" */
-  type: "pickup" | "drop" | "errand";
+  /** "pickup" | "drop" | "errand" | "buy" | "pay" */
+  type: "pickup" | "drop" | "errand" | "buy" | "pay";
   address: string;
   note: string;
   /** km from the previous point (0 for the first step). */
   km: number;
+  lat?: number;
+  lng?: number;
 };
+
+export type BandaLandmark = {
+  name: string;
+  hindi: string;
+  aliases: string[];
+  lat: number;
+  lng: number;
+};
+
+export const BANDA_CENTER = { lat: 25.4764, lng: 80.3353 };
+
+export const BANDA_LANDMARKS: BandaLandmark[] = [
+  {
+    name: "Balkhandi Naka, Banda",
+    hindi: "बलखंडी नाका, बांदा",
+    aliases: ["balkhandi", "balkhandi naka", "बलखंडी", "chhappan bhog", "छप्पन भोग", "chapan"],
+    lat: 25.4798,
+    lng: 80.3315,
+  },
+  {
+    name: "Sabji Mandi, Banda",
+    hindi: "सब्ज़ी मंडी, बांदा",
+    aliases: ["sabji mandi", "sabzi mandi", "mandi", "सब्जी मंडी", "सब्ज़ी मंडी", "मंडी"],
+    lat: 25.4776,
+    lng: 80.3342,
+  },
+  {
+    name: "Station Road, Banda",
+    hindi: "स्टेशन रोड, बांदा",
+    aliases: ["station", "station road", "railway", "स्टेशन", "रेलवे स्टेशन", "bus stand"],
+    lat: 25.4762,
+    lng: 80.3418,
+  },
+  {
+    name: "Chowk Bazaar, Banda",
+    hindi: "चौक बाज़ार, बांदा",
+    aliases: ["chowk", "chowk bazaar", "bazaar", "चौक", "चौक बाजार", "katra"],
+    lat: 25.4789,
+    lng: 80.3372,
+  },
+  {
+    name: "Kalu Kuan, Banda",
+    hindi: "कालू कुआं, बांदा",
+    aliases: ["kalu kuan", "kalukuan", "कालू कुआं", "कालू कुआँ"],
+    lat: 25.4698,
+    lng: 80.3446,
+  },
+  {
+    name: "Civil Lines, Banda",
+    hindi: "सिविल लाइंस, बांदा",
+    aliases: ["civil lines", "civil line", "सिविल लाइंस", "dm office", "collectorate"],
+    lat: 25.4832,
+    lng: 80.3435,
+  },
+  {
+    name: "Degree College, Banda",
+    hindi: "डिग्री कॉलेज, बांदा",
+    aliases: ["degree college", "college", "डिग्री कॉलेज", "pt jn", "jnpg"],
+    lat: 25.4865,
+    lng: 80.3368,
+  },
+  {
+    name: "Alha Ghat, Banda",
+    hindi: "अल्हा घाट, बांदा",
+    aliases: ["alha ghat", "alha", "अल्हा घाट"],
+    lat: 25.4731,
+    lng: 80.3265,
+  },
+  {
+    name: "Atarra Chungi, Banda",
+    hindi: "अतर्रा चुंगी, बांदा",
+    aliases: ["atarra chungi", "atarra", "अतर्रा चुंगी"],
+    lat: 25.4655,
+    lng: 80.3512,
+  },
+  {
+    name: "Babu Pura, Banda",
+    hindi: "बाबू पुरा, बांदा",
+    aliases: ["babu pura", "babupura", "बाबू पुरा"],
+    lat: 25.4744,
+    lng: 80.3389,
+  },
+  {
+    name: "Mahaviriran, Banda",
+    hindi: "महावीरन, बांदा",
+    aliases: ["mahaviriran", "mahaviran", "महावीरन"],
+    lat: 25.4712,
+    lng: 80.3304,
+  },
+  {
+    name: "Nawalabad, Banda",
+    hindi: "नवलाबाद, बांदा",
+    aliases: ["nawalabad", "नवलाबाद"],
+    lat: 25.4816,
+    lng: 80.3282,
+  },
+  {
+    name: "District Hospital, Banda",
+    hindi: "ज़िला अस्पताल, बांदा",
+    aliases: ["hospital", "district hospital", "aspataal", "अस्पताल", "medical"],
+    lat: 25.4785,
+    lng: 80.3401,
+  },
+  {
+    name: "Banda Bus Stand (Roadways)",
+    hindi: "बांदा रोडवेज बस स्टैंड",
+    aliases: ["bus stand", "roadways", "बस स्टैंड", "रोडवेज"],
+    lat: 25.4754,
+    lng: 80.3432,
+  },
+];
+
+export type BandaPlaceSuggestion = {
+  id: string;
+  name: string;
+  hindi: string;
+  sub: string;
+  subHindi: string;
+  kind: "landmark" | "shop" | "stall" | "restaurant" | "clinic";
+  lat: number;
+  lng: number;
+  searchText: string;
+};
+
+const EXTRA_BANDA_SHOPS: Array<{
+  id: string;
+  name: string;
+  hindi: string;
+  sub: string;
+  subHindi: string;
+  kind: BandaPlaceSuggestion["kind"];
+  lat: number;
+  lng: number;
+  aliases: string[];
+}> = [
+  {
+    id: "ext-chhappan",
+    name: "Chhappan Bhog Sweets, Balkhandi Naka",
+    hindi: "छप्पन भोग स्वीट्स, बलखंडी नाका",
+    sub: "Samosas, Mithai & Snacks • Balkhandi Naka",
+    subHindi: "समोसे, मिठाई व नमकीन • बलखंडी नाका",
+    kind: "shop",
+    lat: 25.4799,
+    lng: 80.3318,
+    aliases: ["chhappan", "chapan", "bhog", "samosa", "samose", "mithai", "sweets", "छप्पन"],
+  },
+  {
+    id: "ext-shri-ram",
+    name: "Shri Ram Medical Store, Station Road",
+    hindi: "श्री राम मेडिकल स्टोर, स्टेशन रोड",
+    sub: "24x7 Pharmacy & Medicines • Station Road",
+    subHindi: "दवाइयाँ व फार्मेसी • स्टेशन रोड",
+    kind: "shop",
+    lat: 25.4765,
+    lng: 80.3414,
+    aliases: ["medical", "dawai", "medicine", "pharmacy", "shri ram", "chemist"],
+  },
+  {
+    id: "ext-agrawal-kirana",
+    name: "Agrawal Kirana & Dry Fruits, Chowk Bazaar",
+    hindi: "अग्रवाल किराना एंड ड्राई फ्रूट्स, चौक बाज़ार",
+    sub: "Wholesale Grocery & Masala • Chowk Bazaar",
+    subHindi: "थोक किराना व मसाले • चौक बाज़ार",
+    kind: "shop",
+    lat: 25.4788,
+    lng: 80.3374,
+    aliases: ["agrawal", "agarwal", "kirana", "grocery", "ration", "masala"],
+  },
+  {
+    id: "ext-bundelkhand-fruit",
+    name: "Bundelkhand Fresh Fruit Center, Sabji Mandi",
+    hindi: "बुंदेलखंड फ्रेश फ्रूट सेंटर, सब्ज़ी मंडी",
+    sub: "Seasonal Fruits & Vegetables • Sabji Mandi",
+    subHindi: "ताज़े फल और सब्ज़ियाँ • सब्ज़ी मंडी",
+    kind: "shop",
+    lat: 25.4775,
+    lng: 80.3344,
+    aliases: ["fruit", "fal", "phal", "sabji", "sabzi", "aloo", "mandi", "फल"],
+  },
+];
+
+function coordsForLocationText(loc: string): { lat: number; lng: number } {
+  const lower = loc.toLowerCase();
+  for (const lm of BANDA_LANDMARKS) {
+    if (lm.aliases.some((a) => lower.includes(a)) || lower.includes(lm.name.toLowerCase())) {
+      return { lat: lm.lat, lng: lm.lng };
+    }
+  }
+  return BANDA_CENTER;
+}
+
+export function getBandaPlaceDirectory(): BandaPlaceSuggestion[] {
+  const list: BandaPlaceSuggestion[] = [];
+
+  for (const ex of EXTRA_BANDA_SHOPS) {
+    list.push({
+      id: ex.id,
+      name: ex.name,
+      hindi: ex.hindi,
+      sub: ex.sub,
+      subHindi: ex.subHindi,
+      kind: ex.kind,
+      lat: ex.lat,
+      lng: ex.lng,
+      searchText: `${ex.name} ${ex.hindi} ${ex.sub} ${ex.aliases.join(" ")}`.toLowerCase(),
+    });
+  }
+
+  for (const sh of shops) {
+    const c = coordsForLocationText(sh.location);
+    list.push({
+      id: `shop-${sh.id}`,
+      name: `${sh.name}, ${sh.location}`,
+      hindi: `${sh.nameHindi}, ${sh.locationHindi}`,
+      sub: `${sh.tags} • Shop`,
+      subHindi: `${sh.tagsHindi} • दुकान`,
+      kind: "shop",
+      lat: c.lat,
+      lng: c.lng,
+      searchText:
+        `${sh.name} ${sh.nameHindi} ${sh.location} ${sh.tags} ${sh.tagsHindi}`.toLowerCase(),
+    });
+  }
+
+  for (const st of stalls) {
+    const c = coordsForLocationText(st.location);
+    list.push({
+      id: `stall-${st.id}`,
+      name: `${st.vendor}, ${st.location}`,
+      hindi: `${st.vendorHindi}, ${st.locationHindi}`,
+      sub: `${st.name} • Famous Stall`,
+      subHindi: `${st.nameHindi} • मशहूर स्टॉल`,
+      kind: "stall",
+      lat: c.lat,
+      lng: c.lng,
+      searchText:
+        `${st.vendor} ${st.vendorHindi} ${st.name} ${st.nameHindi} ${st.location}`.toLowerCase(),
+    });
+  }
+
+  for (const r of restaurants) {
+    const c = coordsForLocationText(r.location);
+    list.push({
+      id: `rest-${r.id}`,
+      name: `${r.name}, ${r.location}`,
+      hindi: `${r.nameHindi}, ${r.locationHindi}`,
+      sub: `${r.cuisine} • Restaurant`,
+      subHindi: `${r.cuisineHindi} • रेस्टोरेंट`,
+      kind: "restaurant",
+      lat: c.lat,
+      lng: c.lng,
+      searchText: `${r.name} ${r.nameHindi} ${r.cuisine} ${r.location}`.toLowerCase(),
+    });
+  }
+
+  for (const d of doctors) {
+    const c = coordsForLocationText(d.clinic);
+    list.push({
+      id: `doc-${d.id}`,
+      name: `${d.clinic}, Banda`,
+      hindi: `${d.clinic}, बांदा`,
+      sub: `${d.name} • ${d.speciality}`,
+      subHindi: `${d.name} • क्लिनिक`,
+      kind: "clinic",
+      lat: c.lat,
+      lng: c.lng,
+      searchText: `${d.name} ${d.clinic} ${d.speciality} clinic hospital doctor`.toLowerCase(),
+    });
+  }
+
+  for (const lm of BANDA_LANDMARKS) {
+    list.push({
+      id: `lm-${lm.name}`,
+      name: lm.name,
+      hindi: lm.hindi,
+      sub: "Banda Landmark Area",
+      subHindi: "बांदा का मुख्य क्षेत्र",
+      kind: "landmark",
+      lat: lm.lat,
+      lng: lm.lng,
+      searchText: `${lm.name} ${lm.hindi} ${lm.aliases.join(" ")}`.toLowerCase(),
+    });
+  }
+
+  return list;
+}
+
+function bigramSet(s: string): Set<string> {
+  const clean = s.replace(/\s+/g, " ").trim();
+  const out = new Set<string>();
+  for (let i = 0; i < clean.length - 1; i++) {
+    out.add(clean.slice(i, i + 2));
+  }
+  return out;
+}
+
+function fuzzyWordScore(queryToken: string, target: string): number {
+  if (target.includes(queryToken)) return 10;
+  if (queryToken.length < 3) return 0;
+  const words = target.split(/[\s,.\-•|/()]+/).filter((w) => w.length >= 2);
+  const qBi = bigramSet(queryToken);
+  if (qBi.size === 0) return 0;
+  let best = 0;
+  for (const w of words) {
+    if (w.startsWith(queryToken.slice(0, 3))) best = Math.max(best, 5);
+    const wBi = bigramSet(w);
+    let hit = 0;
+    for (const bg of qBi) {
+      if (wBi.has(bg)) hit++;
+    }
+    const sim = (2 * hit) / (qBi.size + wBi.size);
+    if (sim >= 0.45) best = Math.max(best, Math.round(sim * 8));
+  }
+  return best;
+}
+
+export function searchBandaPlaces(query: string, limit = 15): BandaPlaceSuggestion[] {
+  const directory = getBandaPlaceDirectory();
+  const q = query.trim().toLowerCase();
+  if (!q) return directory.slice(0, limit);
+
+  const tokens = q.split(/\s+/).filter((t) => t.length >= 2);
+  const scored = directory
+    .map((entry) => {
+      let score = 0;
+      const lowerName = entry.name.toLowerCase();
+      if (lowerName.startsWith(q)) score += 40;
+      else if (lowerName.includes(q)) score += 28;
+      else if (entry.searchText.includes(q)) score += 20;
+
+      for (const tok of tokens) {
+        if (lowerName.includes(tok)) score += 12;
+        else score += fuzzyWordScore(tok, entry.searchText);
+      }
+
+      if (entry.kind !== "landmark" && score > 0) score += 2;
+      return { entry, score };
+    })
+    .filter((x) => x.score >= 5)
+    .sort((a, b) => b.score - a.score);
+
+  if (scored.length === 0) {
+    // Return top landmarks as helpful fallback options instead of dead-end empty list
+    return directory.filter((d) => d.kind === "landmark").slice(0, 8);
+  }
+  return scored.slice(0, limit).map((x) => x.entry);
+}
+
+export function haversineKm(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number },
+): number {
+  const R = 6371;
+  const dLat = ((b.lat - a.lat) * Math.PI) / 180;
+  const dLng = ((b.lng - a.lng) * Math.PI) / 180;
+  const lat1 = (a.lat * Math.PI) / 180;
+  const lat2 = (b.lat * Math.PI) / 180;
+  const x =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.atan2(Math.sqrt(x), Math.sqrt(1 - x));
+}
+
+export function resolveBandaCoords(address: string): { lat: number; lng: number } | null {
+  const lower = address.toLowerCase().trim();
+  if (!lower) return null;
+  for (const ex of EXTRA_BANDA_SHOPS) {
+    if (lower.includes(ex.name.toLowerCase()) || ex.aliases.some((a) => lower.includes(a))) {
+      return { lat: ex.lat, lng: ex.lng };
+    }
+  }
+  for (const lm of BANDA_LANDMARKS) {
+    if (lm.aliases.some((a) => lower.includes(a)) || lower.includes(lm.name.toLowerCase())) {
+      return { lat: lm.lat, lng: lm.lng };
+    }
+  }
+  const directory = getBandaPlaceDirectory();
+  for (const item of directory) {
+    if (lower.includes(item.name.split(",")[0]!.toLowerCase())) {
+      return { lat: item.lat, lng: item.lng };
+    }
+  }
+  return null;
+}
 
 export const RUNNER_FEES = {
-  baseFee: 25,
-  perKm: 12,
-  /** Free stops included; every extra step beyond 2 costs this much. */
-  freeStopCount: 2,
+  /** Base fare covers the first 2 km of the trip. */
+  includedKm: 2,
+  baseFee: 40,
+  /** Per-km charge after the first 2 km. */
+  perKm: 10,
+  /** Standard 3-step workflow included; extra stops cost extraStop. */
+  freeStopCount: 3,
   extraStop: 10,
   minFee: 40,
+  heavyWeightThresholdKg: 5,
+  heavyWeightSurcharge: 20,
+  bikeMaxKg: 10,
 };
 
-export function runnerQuote(steps: RunnerStep[]) {
-  if (steps.length === 0) return { totalKm: 0, fee: 0, extraStopFee: 0 };
+export function runnerQuote(
+  steps: RunnerStep[],
+  weightKg = 2,
+  overrides?: {
+    includedKm?: number;
+    baseFee?: number;
+    perKm?: number;
+    extraStop?: number;
+    heavySurcharge?: number;
+    bikeMaxKg?: number;
+  },
+) {
+  const includedKm = overrides?.includedKm ?? RUNNER_FEES.includedKm;
+  const baseFee = overrides?.baseFee ?? RUNNER_FEES.baseFee;
+  const perKm = overrides?.perKm ?? RUNNER_FEES.perKm;
+  const extraStopCost = overrides?.extraStop ?? RUNNER_FEES.extraStop;
+  const heavySurcharge = overrides?.heavySurcharge ?? RUNNER_FEES.heavyWeightSurcharge;
+  const bikeMaxKg = overrides?.bikeMaxKg ?? RUNNER_FEES.bikeMaxKg;
+
+  if (steps.length === 0) {
+    return {
+      totalKm: 0,
+      extraKm: 0,
+      fee: 0,
+      extraStopFee: 0,
+      weightFee: 0,
+      requiresErikshaw: false,
+    };
+  }
   const totalKm = steps.reduce((s, x) => s + Math.max(0, Number(x.km) || 0), 0);
-  const extraStopFee = Math.max(0, steps.length - RUNNER_FEES.freeStopCount) * RUNNER_FEES.extraStop;
-  const fee = Math.max(RUNNER_FEES.minFee, Math.round(RUNNER_FEES.baseFee + totalKm * RUNNER_FEES.perKm + extraStopFee));
-  return { totalKm, fee, extraStopFee };
+  const extraKm = Math.max(0, totalKm - includedKm);
+  const extraStopFee = Math.max(0, steps.length - RUNNER_FEES.freeStopCount) * extraStopCost;
+  const requiresErikshaw = weightKg > bikeMaxKg;
+  const weightFee =
+    weightKg > RUNNER_FEES.heavyWeightThresholdKg && !requiresErikshaw ? heavySurcharge : 0;
+  const fee = Math.max(baseFee, Math.round(baseFee + extraKm * perKm + extraStopFee + weightFee));
+  return { totalKm, extraKm, fee, extraStopFee, weightFee, requiresErikshaw };
 }
 
 export type DeliverySlot = {
-  id: "instant" | "evening" | "tomorrow";
+  id: "standard" | "instant" | "morning" | "evening";
   en: string;
   hi: string;
   subEn: string;
   subHi: string;
 };
 
-/** Market checkout slots. "instant" = immediate express; others consolidate the whole Market cart into ONE delivery. */
+/** Market checkout slots. "instant" = 15-20 min express; scheduled slots consolidate multiple shops into ONE delivery. */
 export const deliverySlots: DeliverySlot[] = [
-  { id: "evening", en: "Evening Batch (4-8 PM)", hi: "शाम की बैच (4-8 बजे)", subEn: "All shops combined · ONE delivery", subHi: "सभी दुकानें एक साथ · एक ही डिलीवरी" },
-  { id: "tomorrow", en: "Tomorrow Morning", hi: "कल सुबह", subEn: "All shops combined · ONE delivery", subHi: "सभी दुकानें एक साथ · एक ही डिलीवरी" },
+  {
+    id: "standard",
+    en: "Standard (35-40 min)",
+    hi: "स्टैंडर्ड (35-40 मिनट)",
+    subEn: "Normal rate · FREE above ₹149",
+    subHi: "सामान्य दर · ₹149+ पर फ्री",
+  },
+  {
+    id: "instant",
+    en: "Instant Express (15-20 min)",
+    hi: "तुरंत एक्सप्रेस (15-20 मिनट)",
+    subEn: "Priority dispatch · +₹25 express",
+    subHi: "प्राथमिकता डिलीवरी · +₹25 एक्सप्रेस",
+  },
+  {
+    id: "morning",
+    en: "Combined Morning (8-11 AM)",
+    hi: "कम्बाइंड सुबह स्लॉट (8-11)",
+    subEn: "All shops combined · ONE flat fee",
+    subHi: "सभी दुकानें एक साथ · एक ही शुल्क",
+  },
+  {
+    id: "evening",
+    en: "Combined Evening (4-8 PM)",
+    hi: "कम्बाइंड शाम स्लॉट (4-8)",
+    subEn: "All shops combined · ONE flat fee",
+    subHi: "सभी दुकानें एक साथ · एक ही शुल्क",
+  },
 ];
 
-/** Loose, open-measured grocery (per-kg pricing with custom weight). */
+/** Loose, open-measured grocery (per-kg pricing with default 500g / 1kg and custom weight). */
 export type LooseItem = {
   id: string;
   name: string;
@@ -582,20 +1123,131 @@ export type LooseItem = {
   perKg: number;
   mrpPerKg?: number;
   imageKey: string;
+  defaultGrams: number;
   minGrams: number;
   maxGrams: number;
   stepGrams: number;
-  category: "oils-ghee" | "rice-dal" | "tea-sugar" | "atta";
+  category: "oils-ghee" | "rice-dal" | "tea-sugar" | "atta" | "spices";
 };
 
 export const looseItems: LooseItem[] = [
-  { id: "loose-mustard", name: "Mustard Oil (loose)", hindi: "खुला सरसों तेल", perKg: 155, mrpPerKg: 185, imageKey: "grocery-mustard-oil", minGrams: 250, maxGrams: 5000, stepGrams: 250, category: "oils-ghee" },
-  { id: "loose-ghee", name: "Desi Ghee (loose)", hindi: "खुला देसी घी", perKg: 640, mrpPerKg: 720, imageKey: "grocery-ghee", minGrams: 250, maxGrams: 5000, stepGrams: 250, category: "oils-ghee" },
-  { id: "loose-arhar", name: "Arhar Dal (loose)", hindi: "खुली अरहर दाल", perKg: 148, mrpPerKg: 175, imageKey: "grocery-pulses", minGrams: 250, maxGrams: 10000, stepGrams: 250, category: "rice-dal" },
-  { id: "loose-chana", name: "Chana Dal (loose)", hindi: "खुली चना दाल", perKg: 92, mrpPerKg: 110, imageKey: "grocery-pulses", minGrams: 250, maxGrams: 10000, stepGrams: 250, category: "rice-dal" },
-  { id: "loose-rice", name: "Loose Rice", hindi: "खुला चावल", perKg: 58, mrpPerKg: 65, imageKey: "grocery-rice", minGrams: 250, maxGrams: 10000, stepGrams: 500, category: "rice-dal" },
-  { id: "loose-sugar", name: "Loose Sugar (Cheeni)", hindi: "खुली चीनी", perKg: 44, mrpPerKg: 48, imageKey: "grocery-sugar", minGrams: 250, maxGrams: 10000, stepGrams: 500, category: "tea-sugar" },
-  { id: "loose-atta", name: "Loose Atta (Chakki)", hindi: "खुला आटा", perKg: 38, mrpPerKg: 45, imageKey: "grocery-atta", minGrams: 1000, maxGrams: 10000, stepGrams: 500, category: "atta" },
+  {
+    id: "loose-atta",
+    name: "Chakki Fresh Atta (Loose)",
+    hindi: "ताज़ा चक्की आटा (खुला)",
+    perKg: 38,
+    mrpPerKg: 45,
+    imageKey: "grocery-atta",
+    defaultGrams: 1000,
+    minGrams: 500,
+    maxGrams: 10000,
+    stepGrams: 500,
+    category: "atta",
+  },
+  {
+    id: "loose-arhar",
+    name: "Arhar / Toor Dal (Loose)",
+    hindi: "खुली अरहर दाल",
+    perKg: 148,
+    mrpPerKg: 175,
+    imageKey: "grocery-pulses",
+    defaultGrams: 500,
+    minGrams: 250,
+    maxGrams: 10000,
+    stepGrams: 250,
+    category: "rice-dal",
+  },
+  {
+    id: "loose-mustard",
+    name: "Kachi Ghani Mustard Oil (Loose)",
+    hindi: "खुला सरसों तेल",
+    perKg: 155,
+    mrpPerKg: 185,
+    imageKey: "grocery-mustard-oil",
+    defaultGrams: 1000,
+    minGrams: 250,
+    maxGrams: 5000,
+    stepGrams: 250,
+    category: "oils-ghee",
+  },
+  {
+    id: "loose-rice",
+    name: "Premium Basmati Rice (Loose)",
+    hindi: "खुला बासमती चावल",
+    perKg: 58,
+    mrpPerKg: 68,
+    imageKey: "grocery-rice",
+    defaultGrams: 1000,
+    minGrams: 250,
+    maxGrams: 10000,
+    stepGrams: 500,
+    category: "rice-dal",
+  },
+  {
+    id: "loose-sugar",
+    name: "Refined Sugar / Cheeni (Loose)",
+    hindi: "खुली चीनी",
+    perKg: 44,
+    mrpPerKg: 50,
+    imageKey: "grocery-sugar",
+    defaultGrams: 1000,
+    minGrams: 250,
+    maxGrams: 10000,
+    stepGrams: 500,
+    category: "tea-sugar",
+  },
+  {
+    id: "loose-chana",
+    name: "Chana Dal (Loose)",
+    hindi: "खुली चना दाल",
+    perKg: 92,
+    mrpPerKg: 110,
+    imageKey: "grocery-pulses",
+    defaultGrams: 500,
+    minGrams: 250,
+    maxGrams: 10000,
+    stepGrams: 250,
+    category: "rice-dal",
+  },
+  {
+    id: "loose-ghee",
+    name: "Pure Desi Ghee (Loose)",
+    hindi: "खुला देसी घी",
+    perKg: 640,
+    mrpPerKg: 720,
+    imageKey: "grocery-ghee",
+    defaultGrams: 500,
+    minGrams: 250,
+    maxGrams: 5000,
+    stepGrams: 250,
+    category: "oils-ghee",
+  },
+  {
+    id: "loose-tea",
+    name: "Assam Loose Chai Patti",
+    hindi: "खुली चाय पत्ती",
+    perKg: 420,
+    mrpPerKg: 480,
+    imageKey: "grocery-tea",
+    defaultGrams: 500,
+    minGrams: 250,
+    maxGrams: 2000,
+    stepGrams: 250,
+    category: "tea-sugar",
+  },
+  {
+    id: "loose-spices",
+    name: "Haldi / Dhaniya Spices (Loose)",
+    hindi: "खुले मसाले (हल्दी/धनिया)",
+    perKg: 240,
+    mrpPerKg: 290,
+    imageKey: "grocery-spices",
+    defaultGrams: 500,
+    minGrams: 250,
+    maxGrams: 2000,
+    stepGrams: 250,
+    category: "spices",
+  },
 ];
 
 export type RestaurantDish = {
@@ -638,10 +1290,43 @@ export const restaurants: Restaurant[] = [
     imageKey: "restaurant-anand",
     pureVeg: true,
     menu: [
-      { id: "anand-thali", name: "Special Veg Thali", hindi: "स्पेशल वेज थाली", price: 180, veg: true, desc: "Paneer, dal, rice, 2 naan, salad, sweet.", imageKey: "restaurant-anand", bestseller: true },
-      { id: "anand-paneer", name: "Shahi Paneer + 2 Naan", hindi: "शाही पनीर + 2 नान", price: 220, veg: true, desc: "Creamy cashew paneer gravy.", imageKey: "restaurant-anand" },
-      { id: "anand-dal", name: "Dal Tadka + Jeera Rice", hindi: "दाल तड़का + जीरा राइस", price: 150, veg: true, desc: "Ghee tadka dal with jeera rice.", imageKey: "restaurant-anand" },
-      { id: "anand-chole", name: "Chole Bhature (2 pc)", hindi: "छोले भटूरे (2 पीस)", price: 110, veg: true, desc: "Fluffy bhature with amritsari chole.", imageKey: "restaurant-anand" },
+      {
+        id: "anand-thali",
+        name: "Special Veg Thali",
+        hindi: "स्पेशल वेज थाली",
+        price: 180,
+        veg: true,
+        desc: "Paneer, dal, rice, 2 naan, salad, sweet.",
+        imageKey: "restaurant-anand",
+        bestseller: true,
+      },
+      {
+        id: "anand-paneer",
+        name: "Shahi Paneer + 2 Naan",
+        hindi: "शाही पनीर + 2 नान",
+        price: 220,
+        veg: true,
+        desc: "Creamy cashew paneer gravy.",
+        imageKey: "restaurant-anand",
+      },
+      {
+        id: "anand-dal",
+        name: "Dal Tadka + Jeera Rice",
+        hindi: "दाल तड़का + जीरा राइस",
+        price: 150,
+        veg: true,
+        desc: "Ghee tadka dal with jeera rice.",
+        imageKey: "restaurant-anand",
+      },
+      {
+        id: "anand-chole",
+        name: "Chole Bhature (2 pc)",
+        hindi: "छोले भटूरे (2 पीस)",
+        price: 110,
+        veg: true,
+        desc: "Fluffy bhature with amritsari chole.",
+        imageKey: "restaurant-anand",
+      },
     ],
   },
   {
@@ -657,10 +1342,43 @@ export const restaurants: Restaurant[] = [
     imageKey: "restaurant-zaika",
     pureVeg: false,
     menu: [
-      { id: "zaika-chicken-biryani", name: "Chicken Biryani", hindi: "चिकन बिरयानी", price: 189, veg: false, desc: "Handi biryani with raita and egg.", imageKey: "restaurant-zaika", bestseller: true },
-      { id: "zaika-paneer-biryani", name: "Paneer Biryani", hindi: "पनीर बिरयानी", price: 169, veg: true, desc: "Dum paneer biryani with raita.", imageKey: "restaurant-zaika" },
-      { id: "zaika-noodles", name: "Hakka Veg Noodles", hindi: "हक्का वेज नूडल्स", price: 110, veg: true, desc: "Wok-tossed noodles with veggies.", imageKey: "restaurant-zaika" },
-      { id: "zaika-chilli-paneer", name: "Chilli Paneer (dry)", hindi: "चिली पनीर (ड्राई)", price: 190, veg: true, desc: "Spicy chilli-garlic paneer.", imageKey: "restaurant-zaika" },
+      {
+        id: "zaika-chicken-biryani",
+        name: "Chicken Biryani",
+        hindi: "चिकन बिरयानी",
+        price: 189,
+        veg: false,
+        desc: "Handi biryani with raita and egg.",
+        imageKey: "restaurant-zaika",
+        bestseller: true,
+      },
+      {
+        id: "zaika-paneer-biryani",
+        name: "Paneer Biryani",
+        hindi: "पनीर बिरयानी",
+        price: 169,
+        veg: true,
+        desc: "Dum paneer biryani with raita.",
+        imageKey: "restaurant-zaika",
+      },
+      {
+        id: "zaika-noodles",
+        name: "Hakka Veg Noodles",
+        hindi: "हक्का वेज नूडल्स",
+        price: 110,
+        veg: true,
+        desc: "Wok-tossed noodles with veggies.",
+        imageKey: "restaurant-zaika",
+      },
+      {
+        id: "zaika-chilli-paneer",
+        name: "Chilli Paneer (dry)",
+        hindi: "चिली पनीर (ड्राई)",
+        price: 190,
+        veg: true,
+        desc: "Spicy chilli-garlic paneer.",
+        imageKey: "restaurant-zaika",
+      },
     ],
   },
 ];
