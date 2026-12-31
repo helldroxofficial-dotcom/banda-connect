@@ -1,18 +1,10 @@
 import { useEffect, useState } from "react";
-import {
-  Bookmark,
-  ChevronLeft,
-  ChevronRight,
-  Flame,
-  Info,
-  Scale,
-  Share2,
-  ShieldCheck,
-} from "lucide-react";
+import { ChevronLeft, Flame, Heart, Info, Scale, Share2, ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 import { img } from "@/lib/images";
 import { rupees, useApp, type Section } from "@/lib/app-store";
 import { formatGrams, WeightPickerModal } from "@/components/app/loose-card";
+import { SlideToOrder } from "@/components/app/slide-to-order";
 import { recordRecentlyViewed, useWishlist } from "@/lib/visual-state";
 import type { Product } from "@/lib/queries";
 
@@ -112,7 +104,7 @@ export function ProductDetailSheet({
         kind: item.kind ?? "street",
       });
       toast.success(t("Added to Food bag!", "फूड बैग में जोड़ा गया!"));
-      onClose();
+      window.setTimeout(onClose, 260);
       return;
     }
 
@@ -134,7 +126,7 @@ export function ProductDetailSheet({
         loose: { perKg: item.perKg, grams: g },
       });
       toast.success(t(`${formatGrams(g)} ${item.name} added!`, `${formatGrams(g)} जोड़ा गया!`));
-      onClose();
+      window.setTimeout(onClose, 260);
       return;
     }
 
@@ -149,7 +141,7 @@ export function ProductDetailSheet({
       kind: "grocery",
     });
     toast.success(t("Added to bag!", "बैग में जोड़ा गया!"));
-    onClose();
+    window.setTimeout(onClose, 260);
   };
 
   return (
@@ -164,7 +156,7 @@ export function ProductDetailSheet({
           className="animate-slide-up flex max-h-[93vh] w-full max-w-[440px] flex-col overflow-hidden rounded-t-[40px] bg-cream shadow-[0_28px_70px_-14px_oklch(0.1_0.02_125/0.65)] sm:rounded-[40px]"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Upper Cream Stage with Back Chevron | Bookmark + Share */}
+          {/* Upper Cream Stage with Back Chevron | Heart + Share */}
           <div className="relative px-5 pb-2 pt-5">
             <div className="flex items-center justify-between">
               <button
@@ -178,7 +170,7 @@ export function ProductDetailSheet({
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  aria-label="Save item"
+                  aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
                   onClick={() => {
                     const nowSaved = wishlist.toggle({
                       id: item.id,
@@ -200,8 +192,8 @@ export function ProductDetailSheet({
                   }}
                   className="press grid h-11 w-11 place-items-center rounded-full bg-card shadow-[0_4px_14px_-4px_oklch(0.18_0.03_80/0.16)]"
                 >
-                  <Bookmark
-                    className={`h-[18px] w-[18px] transition-colors ${saved ? "fill-primary text-primary" : "text-foreground"}`}
+                  <Heart
+                    className={`h-[18px] w-[18px] transition-colors ${saved ? "fill-rose-500 text-rose-500" : "text-foreground"}`}
                     strokeWidth={2}
                   />
                 </button>
@@ -218,7 +210,7 @@ export function ProductDetailSheet({
 
             {/* Split Editorial Title & Price Row */}
             <div className="mt-5 flex items-start justify-between gap-4">
-              <h2 className="editorial-italic max-w-[65%] text-[28px] font-black leading-[1.02] text-foreground">
+              <h2 className="editorial-italic max-w-[66%] text-[21px] font-black leading-[1.12] text-foreground sm:text-[23px]">
                 {lang === "hi" && item.hindi ? item.hindi : item.name}
               </h2>
               <div className="shrink-0 text-right tabular-nums">
@@ -351,7 +343,7 @@ export function ProductDetailSheet({
                           className="-ml-2 h-14 w-16 shrink-0 rounded-[18px] object-cover shadow-[0_10px_20px_-8px_oklch(0_0_0/0.55)]"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="truncate text-[13px] font-extrabold text-obsidian-foreground">
+                          <p className="editorial-italic line-clamp-2 text-[12px] font-black leading-[1.22] text-obsidian-foreground">
                             {lang === "hi" && sp.hindi ? sp.hindi : sp.name}
                           </p>
                           <p className="mt-0.5 flex items-center gap-2 text-[11px] font-bold">
@@ -378,18 +370,14 @@ export function ProductDetailSheet({
               )}
             </div>
 
-            {/* Full-Width Emerald Pill CTA with Circular Obsidian Arrow */}
+            {/* Full-Width Emerald Slide To Add CTA */}
             <div className="px-5 pb-6 pt-2">
-              <button
-                type="button"
-                onClick={() => addCurrent()}
-                className="press flex h-14 w-full items-center justify-between rounded-full bg-primary pl-6 pr-2 text-[14.5px] font-black text-primary-foreground shadow-[0_14px_28px_-10px_oklch(0.5_0.165_148/0.6)] transition-transform hover:brightness-105"
-              >
-                <span>{t("Add To Bag", "बैग में जोड़ें")}</span>
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-obsidian text-obsidian-foreground">
-                  <ChevronRight className="h-5 w-5" strokeWidth={2.4} />
-                </span>
-              </button>
+              <SlideToOrder
+                label={t("Slide to Add To Bag", "बैग में जोड़ने को स्लाइड करें")}
+                priceLabel={rupees(activePrice)}
+                confirmedLabel={t("Added to bag!", "बैग में जुड़ गया!")}
+                onComplete={() => addCurrent()}
+              />
             </div>
           </div>
         </div>

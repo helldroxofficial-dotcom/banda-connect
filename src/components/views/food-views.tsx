@@ -365,7 +365,7 @@ export function FoodHubView({ initialCategory = "all" }: { initialCategory?: str
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-center gap-1.5">
                     <VegDot veg />
-                    <p className="editorial-italic truncate text-[14.5px] font-black leading-tight text-foreground">
+                    <p className="editorial-italic line-clamp-2 text-[12.5px] font-black leading-[1.22] text-foreground">
                       {lang === "hi" ? it.hindi : it.name}
                     </p>
                   </div>
@@ -430,7 +430,7 @@ export function FoodHubView({ initialCategory = "all" }: { initialCategory?: str
                   className="h-22 w-22 shrink-0 rounded-[20px] bg-card object-cover shadow-soft"
                 />
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <p className="editorial-italic truncate text-[14.5px] font-black leading-tight text-foreground">
+                  <p className="editorial-italic line-clamp-2 text-[12.5px] font-black leading-[1.22] text-foreground">
                     {lang === "hi" ? s.nameHindi : s.name}
                   </p>
                   <p className="mt-0.5 truncate text-xs font-medium text-foreground/65">
@@ -515,7 +515,7 @@ export function FoodHubView({ initialCategory = "all" }: { initialCategory?: str
                         <div className="min-w-0 flex-1 space-y-1">
                           <div className="flex items-center gap-1.5">
                             <VegDot veg={dish.veg} />
-                            <p className="truncate text-sm font-bold">
+                            <p className="editorial-italic line-clamp-2 text-[12px] font-black leading-[1.22]">
                               {lang === "hi" ? dish.hindi : dish.name}
                             </p>
                           </div>
@@ -599,7 +599,7 @@ export function QuickBitesSection() {
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="flex items-center gap-1.5">
                 <VegDot veg />
-                <p className="editorial-italic truncate text-[14.5px] font-black leading-tight text-foreground">
+                <p className="editorial-italic line-clamp-2 text-[12.5px] font-black leading-[1.22] text-foreground">
                   {lang === "hi" ? it.hindi : it.name}
                 </p>
               </div>
@@ -668,7 +668,7 @@ export function FamousStallsSection() {
               className="h-22 w-22 shrink-0 rounded-[20px] bg-card object-cover shadow-soft"
             />
             <div className="flex min-w-0 flex-1 flex-col">
-              <p className="editorial-italic truncate text-[14.5px] font-black leading-tight text-foreground">
+              <p className="editorial-italic line-clamp-2 text-[12.5px] font-black leading-[1.22] text-foreground">
                 {lang === "hi" ? s.nameHindi : s.name}
               </p>
               <p className="mt-0.5 truncate text-xs font-medium text-foreground/65">
@@ -786,7 +786,7 @@ export function StallDetailView({ stallId }: { stallId: string }) {
                 className="h-20 w-20 shrink-0 rounded-[18px] bg-card object-cover shadow-soft"
               />
               <div className="flex min-w-0 flex-1 flex-col">
-                <p className="editorial-italic text-[14px] font-black leading-tight">
+                <p className="editorial-italic line-clamp-2 text-[12.5px] font-black leading-[1.22]">
                   {lang === "hi" ? it.hindi : it.name}
                 </p>
                 <p className="text-[11px] font-medium text-foreground/60">
@@ -931,7 +931,7 @@ export function RestaurantDetailView({ restaurantId }: { restaurantId: string })
                   </span>
                 )}
               </div>
-              <h2 className="editorial-italic text-[14.5px] font-black">
+              <h2 className="editorial-italic line-clamp-2 text-[12.5px] font-black leading-[1.22]">
                 {lang === "hi" ? dish.hindi : dish.name}
               </h2>
               <div className="flex flex-wrap items-center gap-2">

@@ -447,7 +447,7 @@ export function ShopDetailView({ shopId }: { shopId: string }) {
               className="h-20 w-20 shrink-0 rounded-[18px] bg-muted/50 object-cover shadow-soft"
             />
             <div className="flex min-w-0 flex-1 flex-col">
-              <p className="editorial-italic line-clamp-2 text-[14px] font-black leading-snug">
+              <p className="editorial-italic line-clamp-2 text-[12px] font-black leading-[1.22]">
                 {lang === "hi" ? m.hindi : m.name}
               </p>
               <p className="text-[11px] font-medium text-muted-foreground">

@@ -378,7 +378,7 @@ function Home() {
                   <div className="min-w-0 flex-1">
                     <Link
                       to={sp.to}
-                      className="block truncate text-[13px] font-extrabold text-obsidian-foreground"
+                      className="editorial-italic line-clamp-2 text-[12px] font-black leading-[1.2] text-obsidian-foreground"
                     >
                       {sp.name}
                     </Link>

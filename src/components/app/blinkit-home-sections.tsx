@@ -271,7 +271,7 @@ export function CountdownPartyHero() {
                   </span>
                   <span>{rupees(activeDeal.price)}</span>
                 </div>
-                <p className="mt-1 truncate text-[11.5px] font-extrabold text-white/95">
+                <p className="editorial-italic mt-1 line-clamp-2 text-[11px] font-black leading-[1.18] text-white/95">
                   {activeDeal.title}
                 </p>
               </div>
@@ -477,7 +477,7 @@ export function AutoSlidingPromoPills() {
         />
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <span className="truncate text-[13px] font-black leading-tight text-foreground">
+            <span className="editorial-italic truncate text-[12px] font-black leading-tight text-foreground">
               {item.name}
             </span>
             <span className="shrink-0 rounded-full bg-primary-soft px-1.5 py-0.5 text-[8.5px] font-black uppercase text-primary">
@@ -607,7 +607,7 @@ export function HousefullSaleBanner() {
               </span>
               {rupees(featuredItem?.price ?? 285)}
             </div>
-            <p className="mt-1 truncate text-[11.5px] font-black text-white">
+            <p className="editorial-italic mt-1 line-clamp-2 text-[11px] font-black leading-[1.18] text-white">
               {featuredItem?.name ?? t("Pure Desi Ghee", "शुद्ध देसी घी")}
             </p>
           </div>

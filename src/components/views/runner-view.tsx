@@ -33,6 +33,7 @@ import {
 import { img } from "@/lib/images";
 import { demandPostsQuery, myOrdersQuery } from "@/lib/queries";
 import { parseRunnerTask, type RunnerClarification } from "@/lib/assistant.functions";
+import { SlideToOrder } from "@/components/app/slide-to-order";
 import {
   estimateTaskWeightKg,
   heuristicParseRunnerTask,
@@ -1215,21 +1216,18 @@ export function RunnerBuilder({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={bookRunner}
-                className="press flex w-full items-center justify-between rounded-full bg-primary py-2 pl-5 pr-2 text-sm font-black text-primary-foreground shadow-[0_12px_28px_-10px_oklch(0.5_0.165_148/0.6)]"
-              >
-                <span>
-                  {t(
-                    `Book ${mode === "porter" ? "Porter" : "Runner"} · ${rupees(quote.fee)}`,
-                    `${mode === "porter" ? "पोर्टर" : "रनर"} बुक करें · ${rupees(quote.fee)}`,
-                  )}
-                </span>
-                <span className="grid h-9 w-9 place-items-center rounded-full bg-obsidian text-amber">
-                  <Bike className="h-4 w-4" />
-                </span>
-              </button>
+              <SlideToOrder
+                label={t(
+                  `Slide to Book ${mode === "porter" ? "Porter" : "Runner"}`,
+                  `${mode === "porter" ? "पोर्टर" : "रनर"} बुक करने को स्लाइड करें`,
+                )}
+                priceLabel={rupees(quote.fee)}
+                confirmedLabel={t(
+                  `${mode === "porter" ? "Porter" : "Runner"} booked!`,
+                  `${mode === "porter" ? "पोर्टर" : "रनर"} बुक हो गया!`,
+                )}
+                onComplete={bookRunner}
+              />
             </div>
           )}
 

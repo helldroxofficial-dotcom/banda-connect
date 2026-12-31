@@ -4,7 +4,6 @@ import {
   ArrowLeft,
   ArrowRight,
   CalendarCheck2,
-  Check,
   Clock,
   Minus,
   Pause,
@@ -24,6 +23,7 @@ import {
   type SubFrequency,
 } from "@/lib/morning-data";
 import { FloatingFoodIcons } from "@/components/app/floating-food-icons";
+import { SlideToOrder } from "@/components/app/slide-to-order";
 
 export const Route = createFileRoute("/subscriptions")({
   head: () => ({
@@ -360,20 +360,18 @@ function SubscriptionsPage() {
           </div>
 
           {activeEntries.length > 0 ? (
-            <button
-              type="button"
-              onClick={handleConfirm}
-              className="press mt-5 flex w-full items-center justify-between rounded-full bg-primary py-2 pl-6 pr-2 text-sm font-black text-primary-foreground shadow-[0_14px_30px_-10px_oklch(0.5_0.165_148/0.6)]"
-            >
-              <span>
-                {confirmed
-                  ? t("8 AM Plan Active · Update", "8 AM प्लान चालू है · अपडेट")
-                  : t("Confirm 8 AM Delivery Plan", "सुबह 8 बजे का प्लान कन्फर्म करें")}
-              </span>
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-obsidian text-amber">
-                {confirmed ? <Check className="h-5 w-5" /> : <ArrowRight className="h-5 w-5" />}
-              </span>
-            </button>
+            <div className="mt-5">
+              <SlideToOrder
+                label={
+                  confirmed
+                    ? t("Slide to Update 8 AM Plan", "8 AM प्लान अपडेट करने को स्लाइड करें")
+                    : t("Slide to Confirm 8 AM Plan", "8 AM प्लान कन्फर्म करने को स्लाइड करें")
+                }
+                priceLabel={`${rupees(dailyTotal)}/day`}
+                confirmedLabel={t("8 AM Plan confirmed!", "8 AM प्लान चालू हो गया!")}
+                onComplete={handleConfirm}
+              />
+            </div>
           ) : (
             <Link
               to="/morning-milk"

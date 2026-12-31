@@ -164,6 +164,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const isCategoryBrowser = pathname.startsWith("/categories/");
+  const isProfilePage = pathname === "/profile";
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
 
   useEffect(() => {
@@ -194,21 +195,27 @@ function RootComponent() {
           )}
           <div
             className={`flex flex-col overflow-x-clip bg-background ${
-              isCategoryBrowser ? "h-dvh overflow-hidden pb-0" : "min-h-screen pb-36 md:pb-0"
+              isCategoryBrowser
+                ? "h-dvh overflow-hidden pb-0"
+                : isProfilePage
+                  ? "min-h-screen pb-0"
+                  : "min-h-screen pb-36 md:pb-0"
             }`}
           >
-            {!isCategoryBrowser && <AppHeader />}
+            {!isCategoryBrowser && !isProfilePage && <AppHeader />}
             <main
               className={
                 isCategoryBrowser
                   ? "min-h-0 w-full flex-1 overflow-hidden"
-                  : "animate-tab-in mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:py-5"
+                  : isProfilePage
+                    ? "w-full flex-1"
+                    : "animate-tab-in mx-auto w-full max-w-5xl flex-1 px-4 py-4 sm:py-5"
               }
             >
               {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
               <Outlet />
             </main>
-            {!isCategoryBrowser && <AppFooter />}
+            {!isCategoryBrowser && !isProfilePage && <AppFooter />}
           </div>
           <AiAssistant />
           <CartBar />

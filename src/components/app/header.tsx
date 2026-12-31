@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import {
-  Bell,
   ChevronDown,
   ChevronRight,
   Globe,
@@ -66,7 +65,6 @@ export function AppHeader() {
   const [areaOpen, setAreaOpen] = useState(false);
   const [areaSearch, setAreaSearch] = useState("");
   const [locatingGps, setLocatingGps] = useState(false);
-  const [bellOpen, setBellOpen] = useState(false);
   const [q, setQ] = useState("");
   const [hintIdx, setHintIdx] = useState(0);
   const navigate = useNavigate();
@@ -355,15 +353,6 @@ export function AppHeader() {
               <div className="hidden md:block">
                 <PWAInstallButton variant="header" />
               </div>
-
-              <button
-                type="button"
-                aria-label={t("Menu", "मेनू")}
-                onClick={() => setMenuOpen(true)}
-                className="press hidden h-10 w-10 shrink-0 place-items-center rounded-full bg-white/12 text-white md:hidden"
-              >
-                <Bell className="h-4 w-4" />
-              </button>
 
               <Link
                 to="/profile"
@@ -680,36 +669,6 @@ export function AppHeader() {
               </div>
             </div>
           </div>
-        </DialogContent>
-      </Dialog>
-
-      <Dialog open={bellOpen} onOpenChange={setBellOpen}>
-        <DialogContent className="max-w-sm rounded-[32px]">
-          <DialogHeader>
-            <DialogTitle className="editorial-italic font-black">
-              {t("Notifications", "सूचनाएं")}
-            </DialogTitle>
-          </DialogHeader>
-          <ul className="divide-y divide-border text-sm">
-            <li className="py-3 font-medium">
-              {t(
-                "Free delivery on orders above ₹149 today.",
-                "आज ₹149 से ऊपर के ऑर्डर पर फ्री डिलीवरी।",
-              )}
-            </li>
-            <li className="py-3 font-medium">
-              {t(
-                "New: Live Stall Pickup from Kalu Kuan chaat corner.",
-                "नया: कालू कुआँ चाट कॉर्नर से लाइव स्टॉल पिकअप।",
-              )}
-            </li>
-            <li className="py-3 font-medium">
-              {t(
-                "MorningMilk daily 8 AM subscriptions now live for milk, dahi & chaach.",
-                "मॉर्निंग मिल्क डेली सुबह 8 बजे सब्सक्रिप्शन अब दूध, दही और छाछ के लिए लाइव है।",
-              )}
-            </li>
-          </ul>
         </DialogContent>
       </Dialog>
     </header>

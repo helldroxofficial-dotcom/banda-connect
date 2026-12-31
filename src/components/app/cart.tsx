@@ -439,7 +439,7 @@ export function CartSheet() {
                           className="h-14 w-14 shrink-0 rounded-[16px] object-cover shadow-soft"
                         />
                         <div className="min-w-0 flex-1">
-                          <p className="editorial-italic truncate text-[13.5px] font-black text-foreground">
+                          <p className="editorial-italic line-clamp-2 text-[12.5px] font-black leading-[1.2] text-foreground">
                             {i.name}
                           </p>
                           <p className="mt-0.5 text-[11px] font-bold text-foreground/60 tabular-nums">

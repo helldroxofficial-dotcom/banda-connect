@@ -156,7 +156,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={() => setDetailOpen(true)}
-            className="editorial-italic line-clamp-2 text-left text-[13.5px] font-black leading-[1.12] text-foreground hover:text-primary"
+            className="editorial-italic line-clamp-2 text-left text-[12px] font-black leading-[1.2] text-foreground hover:text-primary"
           >
             {lang === "hi" && product.hindi ? product.hindi : product.name}
           </button>

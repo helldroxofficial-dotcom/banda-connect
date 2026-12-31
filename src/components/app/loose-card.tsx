@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import {
   Check,
   ChevronLeft,
-  ChevronRight,
   Clock,
   Heart,
   Minus,
@@ -16,6 +15,7 @@ import { img } from "@/lib/images";
 import { rupees, useApp } from "@/lib/app-store";
 import type { LooseItem } from "@/lib/local-data";
 import { useWishlist } from "@/lib/visual-state";
+import { SlideToOrder } from "@/components/app/slide-to-order";
 
 export function formatGrams(grams: number) {
   if (grams >= 1000) {
@@ -264,23 +264,17 @@ export function WeightPickerModal({
             </div>
           </div>
 
-          {/* Full-Width Emerald Pill CTA with Circular Obsidian Arrow */}
+          {/* Full-Width Emerald Slide To Add CTA */}
           <div className="px-5 pb-6 pt-2">
-            <button
-              type="button"
-              onClick={() => {
+            <SlideToOrder
+              label={`${t("Slide to Add", "जोड़ने को स्लाइड करें")} ${formatGrams(grams)}`}
+              priceLabel={rupees(price)}
+              confirmedLabel={t("Added to bag!", "बैग में जुड़ गया!")}
+              onComplete={() => {
                 onConfirm(grams);
-                onClose();
+                window.setTimeout(onClose, 260);
               }}
-              className="press flex h-14 w-full items-center justify-between rounded-full bg-primary pl-6 pr-2 text-[14.5px] font-black text-primary-foreground shadow-[0_14px_28px_-10px_oklch(0.5_0.165_148/0.6)] transition-transform hover:brightness-105"
-            >
-              <span className="tabular-nums">
-                {t("Add", "जोड़ें")} {formatGrams(grams)} · {rupees(price)}
-              </span>
-              <span className="grid h-10 w-10 place-items-center rounded-full bg-obsidian text-obsidian-foreground">
-                <ChevronRight className="h-5 w-5" strokeWidth={2.4} />
-              </span>
-            </button>
+            />
           </div>
         </div>
       </div>
@@ -410,7 +404,7 @@ export function LooseGroceryCard({ item }: { item: LooseItem }) {
 
           <h3
             onClick={() => setPickerOpen(true)}
-            className="editorial-italic line-clamp-2 cursor-pointer text-[14px] font-black leading-[1.12] text-foreground hover:text-primary"
+            className="editorial-italic line-clamp-2 cursor-pointer text-[12px] font-black leading-[1.2] text-foreground hover:text-primary"
           >
             {lang === "hi" ? item.hindi : item.name}
           </h3>
